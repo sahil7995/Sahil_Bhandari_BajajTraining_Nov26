@@ -1,0 +1,128 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\Web API\\FirstAPIExample\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2B0A8CE0-7945-401B-BEAA-7E7ED5408DF9}|FirstAPIExample.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\web api\\firstapiexample\\controllers\\customerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2B0A8CE0-7945-401B-BEAA-7E7ED5408DF9}|FirstAPIExample.csproj|solutionrelative:controllers\\customerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2B0A8CE0-7945-401B-BEAA-7E7ED5408DF9}|FirstAPIExample.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\web api\\firstapiexample\\controllers\\employeescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2B0A8CE0-7945-401B-BEAA-7E7ED5408DF9}|FirstAPIExample.csproj|solutionrelative:controllers\\employeescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2B0A8CE0-7945-401B-BEAA-7E7ED5408DF9}|FirstAPIExample.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\web api\\firstapiexample\\models\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2B0A8CE0-7945-401B-BEAA-7E7ED5408DF9}|FirstAPIExample.csproj|solutionrelative:models\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2B0A8CE0-7945-401B-BEAA-7E7ED5408DF9}|FirstAPIExample.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\web api\\firstapiexample\\models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2B0A8CE0-7945-401B-BEAA-7E7ED5408DF9}|FirstAPIExample.csproj|solutionrelative:models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2B0A8CE0-7945-401B-BEAA-7E7ED5408DF9}|FirstAPIExample.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\web api\\firstapiexample\\firstapiexample.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{2B0A8CE0-7945-401B-BEAA-7E7ED5408DF9}|FirstAPIExample.csproj|solutionrelative:firstapiexample.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2B0A8CE0-7945-401B-BEAA-7E7ED5408DF9}|FirstAPIExample.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\web api\\firstapiexample\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2B0A8CE0-7945-401B-BEAA-7E7ED5408DF9}|FirstAPIExample.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "EmployeesController.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\Web API\\FirstAPIExample\\Controllers\\EmployeesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\EmployeesController.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\Web API\\FirstAPIExample\\Controllers\\EmployeesController.cs",
+              "RelativeToolTip": "Controllers\\EmployeesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAmwBoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T07:03:04.047Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Employee.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\Web API\\FirstAPIExample\\Models\\Employee.cs",
+              "RelativeDocumentMoniker": "Models\\Employee.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\Web API\\FirstAPIExample\\Models\\Employee.cs",
+              "RelativeToolTip": "Models\\Employee.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T07:02:34.001Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CustomersController.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\Web API\\FirstAPIExample\\Controllers\\CustomersController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CustomersController.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\Web API\\FirstAPIExample\\Controllers\\CustomersController.cs",
+              "RelativeToolTip": "Controllers\\CustomersController.cs",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAYwAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T06:14:21.906Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Customer.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\Web API\\FirstAPIExample\\Models\\Customer.cs",
+              "RelativeDocumentMoniker": "Models\\Customer.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\Web API\\FirstAPIExample\\Models\\Customer.cs",
+              "RelativeToolTip": "Models\\Customer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T06:10:48.806Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\Web API\\FirstAPIExample\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\Web API\\FirstAPIExample\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T05:35:36.081Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FirstAPIExample.http",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\Web API\\FirstAPIExample\\FirstAPIExample.http",
+              "RelativeDocumentMoniker": "FirstAPIExample.http",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\Web API\\FirstAPIExample\\FirstAPIExample.http",
+              "RelativeToolTip": "FirstAPIExample.http",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2026-11-26T05:26:28.714Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

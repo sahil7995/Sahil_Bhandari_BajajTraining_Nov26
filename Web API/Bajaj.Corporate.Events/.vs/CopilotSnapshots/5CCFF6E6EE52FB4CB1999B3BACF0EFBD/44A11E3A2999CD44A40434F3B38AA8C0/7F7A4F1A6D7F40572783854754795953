@@ -1,0 +1,19 @@
+﻿using Bajaj.Corporate.Events.Application.Contracts;
+using Bajaj.Corporate.Events.Dal;
+using Bajaj.Corporate.Events.Domain;
+using Microsoft.EntityFrameworkCore;
+
+namespace Bajaj.Corporate.Events.Infrastructure;
+
+public class EventSessionRepository(BajaCorporateDbContext dbContext)
+    : CommonRepository<EventSession>(dbContext), IEventSessionRepository
+{
+    public async Task<List<EventSession>> GetByEventIdAsync(int eventId)
+    {
+        return await _bajaCorporateDbContext.EventSessions
+            .AsNoTracking()
+            .Where(es => es.EventId == eventId)
+            .OrderBy(es => es.StartTime)
+            .ToListAsync();
+    }
+}

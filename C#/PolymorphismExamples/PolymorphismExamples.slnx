@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../ShadowingExamples/ShadowingExamples.csproj" />
+  <Project Path="PolymorphismExamples.csproj" />
+</Solution>

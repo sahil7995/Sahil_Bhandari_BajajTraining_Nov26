@@ -1,0 +1,43 @@
+﻿using Bajaj.Corporate.Events.Application.Contracts;
+using Bajaj.Corporate.Events.Dal;
+using Bajaj.Corporate.Events.Domain;
+using Microsoft.EntityFrameworkCore;
+
+namespace Bajaj.Corporate.Events.Infrastructure;
+
+public class EventRegistrationRepository(BajaCorporateDbContext dbContext)
+    : CommonRepository<EventRegistration>(dbContext), IEventRegistrationRepository
+{
+    public async Task<List<EventRegistration>> GetByEventIdAsync(int eventId)
+    {
+        return await _bajaCorporateDbContext.EventRegistrations
+            .AsNoTracking()
+            .Where(er => er.EventId == eventId)
+            .ToListAsync();
+    }
+
+    public async Task<List<EventRegistration>> GetByEmployeeIdAsync(int employeeId)
+    {
+        return await _bajaCorporateDbContext.EventRegistrations
+            .AsNoTracking()
+            .Where(er => er.EmployeeId == employeeId)
+            .ToListAsync();
+    }
+
+    public async Task<int> GetActiveRegistrationCountAsync(int eventId)
+    {
+        return await _bajaCorporateDbContext.EventRegistrations
+            .AsNoTracking()
+            .CountAsync(er => er.EventId == eventId && er.Status == RegistrationStatus.Registered);
+    }
+
+    public async Task<bool> IsEmployeeRegisteredAsync(int eventId, int employeeId)
+    {
+        return await _bajaCorporateDbContext.EventRegistrations
+            .AsNoTracking()
+            .AnyAsync(er =>
+                er.EventId == eventId &&
+                er.EmployeeId == employeeId &&
+                er.Status != RegistrationStatus.Cancelled);
+    }
+}

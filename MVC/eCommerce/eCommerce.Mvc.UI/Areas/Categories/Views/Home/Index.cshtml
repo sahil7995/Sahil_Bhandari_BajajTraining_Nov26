@@ -1,0 +1,258 @@
+﻿@model IEnumerable<Category>
+@{
+    ViewData["Title"] = "Categories - ShopEase";
+    var iconMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+        {"lace", "&#x1F45F;"}, {"casual", "&#x1F461;"}, {"boot", "&#x1F97E;"}, {"sock", "&#x1F9E6;"},
+        {"sport", "&#x1F3C3;"}, {"running", "&#x1F3C3;"}, {"sandal", "&#x1FA74;"}, {"slipper", "&#x1FA74;"},
+        {"formal", "&#x1F45E;"}, {"kids", "&#x1F463;"}, {"women", "&#x1F461;"}, {"men", "&#x1F45F;"},
+        {"football", "&#x26BD;"}, {"gym", "&#x1F3CB;"}
+    };
+    var gradients = new[]
+    {
+        "linear-gradient(135deg,#667eea,#764ba2)",
+        "linear-gradient(135deg,#f093fb,#f5576c)",
+        "linear-gradient(135deg,#4facfe,#00f2fe)",
+        "linear-gradient(135deg,#43e97b,#38f9d7)",
+        "linear-gradient(135deg,#fa709a,#fee140)",
+        "linear-gradient(135deg,#a18cd1,#fbc2eb)",
+        "linear-gradient(135deg,#ffecd2,#fcb69f)",
+        "linear-gradient(135deg,#a1c4fd,#c2e9fb)",
+        "linear-gradient(135deg,#fd7043,#ff8a65)",
+        "linear-gradient(135deg,#26c6da,#00acc1)"
+    };
+    string GetIcon(string name)
+    {
+        foreach (var kv in iconMap) if (name.Contains(kv.Key, StringComparison.OrdinalIgnoreCase)) return kv.Value;
+        return "&#x1F6CD;";
+    }
+}
+
+<style>
+    .cats-hero {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+        padding: 4rem 0 6rem;
+        position: relative;
+        overflow: hidden;
+    }
+    .cats-hero::before {
+        content: '';
+        position: absolute;
+        top: -40%;
+        right: -15%;
+        width: 500px; height: 500px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,107,53,0.12) 0%, transparent 70%);
+    }
+    .cats-hero h1 { color: white; font-weight: 900; font-size: clamp(2rem,4vw,3rem); }
+    .cats-hero p { color: rgba(255,255,255,0.7); font-size: 1.1rem; }
+
+    /* Wave separator */
+    .wave-sep { margin-top: -3rem; line-height: 0; }
+    .wave-sep svg { display: block; }
+
+    /* Hexagonal/Innovative grid */
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+
+    .cat-card-innovative {
+        border-radius: 24px;
+        overflow: hidden;
+        position: relative;
+        height: 220px;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(.175,.885,.32,1.275);
+        text-decoration: none;
+        display: block;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+    .cat-card-innovative:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+
+    .cat-card-innovative .card-bg {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        transition: all 0.5s;
+    }
+    .cat-card-innovative:hover .card-bg { transform: scale(1.15) rotate(5deg); }
+
+    .cat-card-innovative .card-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 100%);
+        transition: background 0.3s;
+    }
+    .cat-card-innovative:hover .card-overlay { background: linear-gradient(135deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.2) 100%); }
+
+    .cat-card-innovative .card-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 1.5rem;
+        color: white;
+        transform: translateY(10px);
+        transition: transform 0.3s;
+    }
+    .cat-card-innovative:hover .card-content { transform: translateY(0); }
+    .cat-card-innovative .card-content h4 { font-weight: 800; font-size: 1.25rem; margin: 0 0 0.3rem; }
+    .cat-card-innovative .card-content p { font-size: 0.85rem; opacity: 0; transition: opacity 0.3s 0.1s; margin: 0 0 0.8rem; line-height: 1.4; }
+    .cat-card-innovative:hover .card-content p { opacity: 0.9; }
+    .cat-card-innovative .card-content .btn-explore {
+        display: inline-block;
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255,255,255,0.3);
+        color: white;
+        padding: 0.4rem 1.2rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+        opacity: 0;
+        transform: translateY(5px);
+        transition: all 0.3s 0.15s;
+    }
+    .cat-card-innovative:hover .card-content .btn-explore { opacity: 1; transform: translateY(0); }
+    .cat-card-innovative .card-content .btn-explore:hover { background: rgba(255,255,255,0.4); }
+
+    /* Number badge */
+    .cat-number-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 20px;
+        padding: 0.3rem 0.8rem;
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    /* Stats row */
+    .stats-row { background: white; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); padding: 2rem; margin-bottom: 2rem; }
+    .stat-item { text-align: center; padding: 0 1rem; border-right: 1px solid #eee; }
+    .stat-item:last-child { border-right: none; }
+    .stat-number { font-size: 2rem; font-weight: 900; color: #ff6b35; }
+    .stat-label { font-size: 0.8rem; color: #718096; }
+
+    /* Search bar */
+    .search-wrap { background: white; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); padding: 1rem 1.5rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; }
+    .search-wrap input { border: none; outline: none; flex: 1; font-size: 1rem; }
+    .search-wrap i { color: #aaa; font-size: 1.1rem; }
+</style>
+
+<!-- HERO -->
+<section class="cats-hero">
+    <div class="container text-center" style="position:relative;z-index:2;">
+        <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill fw-bold">
+            &#x1F5C2; Browse Categories
+        </span>
+        <h1>Find Your Perfect Style</h1>
+        <p>Explore our curated collection of footwear categories — crafted for every occasion</p>
+    </div>
+</section>
+<div class="wave-sep">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" style="background:#f1f3f5;">
+        <path fill="#1a1a2e" fill-opacity="1" d="M0,32L60,37.3C120,43,240,53,360,53.3C480,53,600,43,720,37.3C840,32,960,32,1080,37.3C1200,43,1320,53,1380,58.7L1440,64L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"></path>
+    </svg>
+</div>
+
+<section class="py-5" style="background:#f1f3f5;">
+    <div class="container">
+
+        @if (Model != null && Model.Count() > 0)
+        {
+            <!-- STATS -->
+            <div class="stats-row">
+                <div class="row">
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number">@Model.Count()</div>
+                            <div class="stat-label">Categories</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Products</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number">8+</div>
+                            <div class="stat-label">Top Brands</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number">70%</div>
+                            <div class="stat-label">Max Discount</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILTER SEARCH -->
+            <div class="search-wrap">
+                <i class="fa fa-search"></i>
+                <input type="text" id="catSearch" placeholder="Search categories..." />
+                <span class="text-muted small">@Model.Count() categories found</span>
+            </div>
+
+            <!-- GRID -->
+            <div class="cat-grid" id="catGrid">
+                @{ int idx = 0; }
+                @foreach (var category in Model)
+                {
+                    var grad = gradients[idx % gradients.Length];
+                    var icon = GetIcon(category.CategoryName);
+                    <a class="cat-card-innovative cat-item"
+                       asp-area="Products" asp-controller="Home" asp-action="CatWiseProducts"
+                       asp-route-id="@category.CategoryId"
+                       data-name="@category.CategoryName.ToLower()">
+                        <div class="card-bg" style="background:@grad">
+                            @Html.Raw(icon)
+                        </div>
+                        <div class="card-overlay"></div>
+                        <div class="cat-number-badge">&#x1F4E6; Browse</div>
+                        <div class="card-content">
+                            <h4>@category.CategoryName</h4>
+                            <p>@(category.Description.Length > 60 ? category.Description.Substring(0, 60) + "..." : category.Description)</p>
+                            <span class="btn-explore"><i class="fa fa-arrow-right me-1"></i> Explore Products</span>
+                        </div>
+                    </a>
+                    idx++;
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <div style="font-size:5rem;">&#x1F6CD;</div>
+                <h3 class="mt-3 text-muted">No Categories Found</h3>
+                <p class="text-muted">Check back later for exciting collections!</p>
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-warning rounded-pill px-4">Go Home</a>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        const searchInput = document.getElementById('catSearch');
+        const items = document.querySelectorAll('.cat-item');
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                const q = this.value.toLowerCase();
+                items.forEach(item => {
+                    item.style.display = item.dataset.name.includes(q) ? 'block' : 'none';
+                });
+            });
+        }
+    </script>
+}

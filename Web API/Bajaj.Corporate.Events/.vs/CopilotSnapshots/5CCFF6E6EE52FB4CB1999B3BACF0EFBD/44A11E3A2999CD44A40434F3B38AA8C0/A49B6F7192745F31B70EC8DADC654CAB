@@ -1,0 +1,49 @@
+﻿using Bajaj.Corporate.Events.Application.Contracts;
+using Bajaj.Corporate.Events.Domain;
+
+namespace Bajaj.Corporate.Events.Application.Services;
+
+public class DepartmentsService(
+    IDepartmentRepository _departmentRepository,
+    IOrganizationRepository _organizationRepository)
+{
+    public async Task<List<Department>> GetAllDepartmentsAsync()
+    {
+        return await _departmentRepository.GetAllAsync();
+    }
+
+    public async Task<Department?> GetDepartmentDetailsAsync(int id)
+    {
+        return await _departmentRepository.GetDetailsAsync(id);
+    }
+
+    public async Task<List<Department>> GetDepartmentsByOrganizationAsync(int organizationId)
+    {
+        return await _departmentRepository.GetByOrganizationIdAsync(organizationId);
+    }
+
+    public async Task<int> RegisterNewDepartmentAsync(Department department)
+    {
+        var organization = await _organizationRepository.GetDetailsAsync(department.OrganizationId);
+        if (organization == null)
+        {
+            return 0;
+        }
+        return await _departmentRepository.AddAsync(department);
+    }
+
+    public async Task<int> ModifyDepartmentAsync(Department department)
+    {
+        var organization = await _organizationRepository.GetDetailsAsync(department.OrganizationId);
+        if (organization == null)
+        {
+            return 0;
+        }
+        return await _departmentRepository.UpdateAsync(department);
+    }
+
+    public async Task<int> RemoveDepartmentAsync(int id)
+    {
+        return await _departmentRepository.DeleteAsync(id);
+    }
+}

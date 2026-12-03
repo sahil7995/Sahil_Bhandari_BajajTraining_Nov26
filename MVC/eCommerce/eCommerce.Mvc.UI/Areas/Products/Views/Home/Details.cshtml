@@ -1,0 +1,350 @@
+﻿@model Product
+@{
+    ViewData["Title"] = "Details - " + Model.ProductName;
+    double discountedPrice = Model.UnitPrice - (Model.UnitPrice * Model.Discount / 100.0);
+    double totalSavings = Model.UnitPrice - discountedPrice;
+    int rating = 4; // simulated rating
+    // Fake MRP (original price) is simulated as UnitPrice being selling price; treat UnitPrice as MRP for display
+    double mrp = Model.UnitPrice;
+    double sellingPrice = discountedPrice;
+}
+
+<style>
+    .product-detail-page { background: #f8f9fa; min-height: 100vh; }
+
+    /* Breadcrumb */
+    .detail-breadcrumb { background: white; padding: 0.8rem 0; border-bottom: 1px solid #eee; }
+    .detail-breadcrumb a { color: #ff6b35; text-decoration: none; font-size: 0.9rem; }
+    .detail-breadcrumb span { color: #aaa; font-size: 0.9rem; }
+
+    /* Image panel */
+    .product-image-panel {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+        overflow: hidden;
+        position: sticky;
+        top: 80px;
+    }
+    .product-main-img {
+        width: 100%;
+        height: 420px;
+        object-fit: contain;
+        padding: 2rem;
+        background: linear-gradient(135deg, #f8f9fa, #fff);
+        transition: transform 0.4s;
+    }
+    .product-main-img:hover { transform: scale(1.05); }
+    .img-badges { padding: 1rem 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .img-badge { background: #fff3ef; color: #ff6b35; border-radius: 20px; padding: 0.3rem 0.9rem; font-size: 0.8rem; font-weight: 600; }
+    .img-badge.green { background: #f0fff4; color: #38a169; }
+    .img-badge.blue { background: #ebf8ff; color: #2b6cb0; }
+
+    /* Product info panel */
+    .product-info-panel {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+        padding: 2rem;
+    }
+    .product-category-tag {
+        display: inline-block;
+        background: rgba(255,107,53,0.1);
+        color: #ff6b35;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.3rem 1rem;
+        border-radius: 20px;
+        margin-bottom: 0.8rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .product-name { font-size: 1.8rem; font-weight: 800; color: #1a1a2e; margin: 0.3rem 0 1rem; line-height: 1.2; }
+
+    /* RATING STARS */
+    .rating-row { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem; }
+    .stars { display: flex; gap: 2px; }
+    .star { font-size: 1.1rem; color: #ddd; }
+    .star.filled { color: #ffd700; }
+    .star.half { position: relative; color: #ddd; }
+    .star.half::before { content: '\\2605'; position: absolute; left: 0; color: #ffd700; width: 50%; overflow: hidden; }
+    .rating-num { font-weight: 700; font-size: 1rem; color: #2d3748; }
+    .rating-count { font-size: 0.85rem; color: #718096; }
+
+    /* PRICE SECTION */
+    .price-section {
+        background: linear-gradient(135deg, #fff8f5, #fff);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin: 1rem 0 1.5rem;
+        border: 1px solid rgba(255,107,53,0.1);
+    }
+    .price-mrp { font-size: 1rem; color: #aaa; text-decoration: line-through; }
+    .price-mrp span { font-weight: 600; }
+    .price-selling { font-size: 2.5rem; font-weight: 900; color: #1a1a2e; line-height: 1; }
+    .price-selling .rupee { font-size: 1.8rem; vertical-align: top; margin-top: 0.2rem; display: inline-block; }
+    .price-discount-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #38a169, #2f855a);
+        color: white;
+        font-size: 0.9rem;
+        font-weight: 700;
+        padding: 0.3rem 0.9rem;
+        border-radius: 20px;
+        margin-left: 0.8rem;
+        vertical-align: middle;
+    }
+    .price-savings { font-size: 0.9rem; color: #38a169; font-weight: 600; margin-top: 0.4rem; }
+
+    /* SIZE SELECTOR */
+    .size-selector { margin: 1.5rem 0; }
+    .size-selector label { font-weight: 700; font-size: 0.95rem; color: #2d3748; display: block; margin-bottom: 0.8rem; }
+    .size-options { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .size-btn { width: 46px; height: 46px; border: 2px solid #e2e8f0; border-radius: 10px; background: white; color: #2d3748; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+    .size-btn:hover, .size-btn.active { border-color: #ff6b35; background: #fff3ef; color: #ff6b35; }
+
+    /* SPEC TABLE */
+    .spec-table { margin: 1.5rem 0; }
+    .spec-table h6 { font-weight: 700; color: #2d3748; margin-bottom: 0.8rem; font-size: 1rem; }
+    .spec-row { display: flex; padding: 0.6rem 0; border-bottom: 1px solid #f1f3f5; font-size: 0.9rem; }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-key { color: #718096; min-width: 150px; flex-shrink: 0; }
+    .spec-val { color: #2d3748; font-weight: 600; }
+
+    /* ACTION BUTTONS */
+    .action-buttons { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .btn-add-cart {
+        flex: 1;
+        background: linear-gradient(135deg, #ff6b35, #e55a28);
+        color: white;
+        border: none;
+        padding: 0.9rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 700;
+        border-radius: 14px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(255,107,53,0.35);
+        min-width: 160px;
+    }
+    .btn-add-cart:hover { color: white; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,107,53,0.5); }
+    .btn-buy-now {
+        flex: 1;
+        background: linear-gradient(135deg, #1a1a2e, #0f3460);
+        color: white;
+        border: none;
+        padding: 0.9rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 700;
+        border-radius: 14px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        transition: all 0.3s;
+        min-width: 160px;
+    }
+    .btn-buy-now:hover { color: white; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(26,26,46,0.4); }
+
+    /* OFFERS CARD */
+    .offers-card { background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); padding: 1.5rem; margin-top: 1.5rem; }
+    .offers-card h6 { font-weight: 700; color: #2d3748; margin-bottom: 1rem; font-size: 0.95rem; }
+    .offer-item { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.5rem 0; border-bottom: 1px dashed #eee; font-size: 0.85rem; }
+    .offer-item:last-child { border-bottom: none; }
+    .offer-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; }
+    .offer-text strong { display: block; color: #2d3748; }
+    .offer-text span { color: #718096; }
+</style>
+
+<div class="product-detail-page">
+    <!-- BREADCRUMB -->
+    <div class="detail-breadcrumb">
+        <div class="container">
+            <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+            <span class="mx-2">&#x203A;</span>
+            <a asp-area="Categories" asp-controller="Home" asp-action="Index">Categories</a>
+            <span class="mx-2">&#x203A;</span>
+            <a asp-area="Products" asp-controller="Home" asp-action="CatWiseProducts" asp-route-id="@Model.CategoryId">
+                @(Model.Category?.CategoryName ?? "Products")
+            </a>
+            <span class="mx-2">&#x203A;</span>
+            <span style="color:#2d3748;font-weight:600;">@Model.ProductName</span>
+        </div>
+    </div>
+
+    <div class="container py-4">
+        <div class="row g-4">
+            <!-- IMAGE PANEL -->
+            <div class="col-lg-5">
+                <div class="product-image-panel">
+                    @if (!string.IsNullOrEmpty(Model.Picture))
+                    {
+                        <img src="~/@Url.Content(Model.Picture)" alt="@Model.ProductName" class="product-main-img" />
+                    }
+                    else
+                    {
+                        <div class="product-main-img d-flex align-items-center justify-content-center">
+                            <span style="font-size:8rem;">&#x1F45F;</span>
+                        </div>
+                    }
+                    <div class="img-badges">
+                        @if (Model.Discount > 0)
+                        {
+                            <span class="img-badge">&#x1F525; @Model.Discount% OFF</span>
+                        }
+                        <span class="img-badge green">&#x2713; In Stock</span>
+                        @if (!string.IsNullOrEmpty(Model.WarrantyPeriod))
+                        {
+                            <span class="img-badge blue">&#x1F6E1; @Model.WarrantyPeriod Warranty</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- INFO PANEL -->
+            <div class="col-lg-7">
+                <div class="product-info-panel">
+                    @if (Model.Category != null)
+                    {
+                        <div class="product-category-tag">&#x1F5C2; @Model.Category.CategoryName</div>
+                    }
+                    <h1 class="product-name">@Model.ProductName</h1>
+
+                    <!-- RATING -->
+                    <div class="rating-row">
+                        <div class="stars">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <span class="star @(i <= rating ? "filled" : "")">&#x2605;</span>
+                            }
+                        </div>
+                        <span class="rating-num">@rating.0 / 5.0</span>
+                        <span class="rating-count">(2,847 ratings)</span>
+                        <span class="badge bg-success ms-2 small">Bestseller</span>
+                    </div>
+
+                    <!-- PRICE SECTION -->
+                    <div class="price-section">
+                        <div class="price-mrp">
+                            M.R.P.: <span>&#x20B9;@mrp.ToString("N0")</span>
+                        </div>
+                        <div class="d-flex align-items-center flex-wrap gap-2 mt-1">
+                            <div class="price-selling">
+                                <span class="rupee">&#x20B9;</span>@sellingPrice.ToString("N0")
+                            </div>
+                            @if (Model.Discount > 0)
+                            {
+                                <span class="price-discount-badge">@Model.Discount% OFF</span>
+                            }
+                        </div>
+                        @if (Model.Discount > 0)
+                        {
+                            <div class="price-savings">
+                                &#x2714; You Save: &#x20B9;@totalSavings.ToString("N0") on this order!
+                            </div>
+                        }
+                        <div class="mt-2 small text-muted">Inclusive of all taxes. Free delivery on orders above &#x20B9;499</div>
+                    </div>
+
+                    <!-- SIZE SELECTOR -->
+                    <div class="size-selector">
+                        <label>Select Size (UK):</label>
+                        <div class="size-options">
+                            @foreach (var size in new[] { 5, 6, 7, 8, 9, 10, 11, 12 })
+                            {
+                                <button type="button" class="size-btn @(size == 7 ? "active" : "")" onclick="selectSize(this, @size)">@size</button>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- ACTION BUTTONS -->
+                    <div class="action-buttons">
+                        <a class="btn-add-cart"
+                           asp-area="Carts" asp-controller="Home" asp-action="AddToCart"
+                           asp-route-productId="@Model.ProductId"
+                           asp-route-quantity="1"
+                           asp-route-size="7"
+                           id="addToCartBtn">
+                            <i class="fa fa-cart-plus"></i> Add to Cart
+                        </a>
+                        <a class="btn-buy-now"
+                           asp-area="Carts" asp-controller="Home" asp-action="AddToCart"
+                           asp-route-productId="@Model.ProductId"
+                           asp-route-quantity="1"
+                           asp-route-size="7">
+                            <i class="fa fa-bolt"></i> Buy Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- SPEC TABLE -->
+                <div class="product-info-panel mt-3">
+                    <div class="spec-table">
+                        <h6>&#x1F4CB; Product Specifications</h6>
+                        <div class="spec-row"><span class="spec-key">Shoe Type</span><span class="spec-val">@Model.ShoeType</span></div>
+                        <div class="spec-row"><span class="spec-key">Gender</span><span class="spec-val">@Model.Gender</span></div>
+                        <div class="spec-row"><span class="spec-key">Made In</span><span class="spec-val">@Model.MadeIn &#x1F1EE;&#x1F1F3;</span></div>
+                        <div class="spec-row"><span class="spec-key">Manufacturing Date</span><span class="spec-val">@Model.ManufacturingDate.ToString("MMMM yyyy")</span></div>
+                        <div class="spec-row"><span class="spec-key">Warranty</span><span class="spec-val">@Model.WarrantyPeriod</span></div>
+                        <div class="spec-row"><span class="spec-key">Return Policy</span><span class="spec-val">@Model.ReturnPolicy</span></div>
+                        <div class="spec-row"><span class="spec-key">Availability</span><span class="spec-val"><span class="text-success fw-bold">&#x2714; In Stock</span> (@Model.Quantity units)</span></div>
+                    </div>
+                </div>
+
+                <!-- OFFERS -->
+                <div class="offers-card">
+                    <h6><i class="fa fa-tags text-warning me-2"></i> Available Offers</h6>
+                    <div class="offer-item">
+                        <div class="offer-icon" style="background:#fff3ef;color:#ff6b35;">&#x1F4B3;</div>
+                        <div class="offer-text">
+                            <strong>Bank Offer</strong>
+                            <span>10% off on SBI Credit Cards. Max &#x20B9;1000 off on orders &#x20B9;2000+</span>
+                        </div>
+                    </div>
+                    <div class="offer-item">
+                        <div class="offer-icon" style="background:#f0fff4;color:#38a169;">&#x1F381;</div>
+                        <div class="offer-text">
+                            <strong>Special Price</strong>
+                            <span>Get extra @Model.Discount% off — Limited time deal!</span>
+                        </div>
+                    </div>
+                    <div class="offer-item">
+                        <div class="offer-icon" style="background:#ebf8ff;color:#2b6cb0;">&#x1F69A;</div>
+                        <div class="offer-text">
+                            <strong>Free Delivery</strong>
+                            <span>On orders above &#x20B9;499. Delivery in 2-5 business days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DESCRIPTION -->
+                <div class="product-info-panel mt-3">
+                    <h6 class="fw-bold mb-2">&#x1F4DD; Product Description</h6>
+                    <p class="text-muted" style="line-height:1.7;">@Model.Description</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let selectedSize = 7;
+        function selectSize(btn, size) {
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedSize = size;
+            // Update add to cart link
+            const cartBtn = document.getElementById('addToCartBtn');
+            if (cartBtn) {
+                let href = cartBtn.href.replace(/size=\d+/, 'size=' + size);
+                cartBtn.href = href;
+            }
+        }
+    </script>
+}

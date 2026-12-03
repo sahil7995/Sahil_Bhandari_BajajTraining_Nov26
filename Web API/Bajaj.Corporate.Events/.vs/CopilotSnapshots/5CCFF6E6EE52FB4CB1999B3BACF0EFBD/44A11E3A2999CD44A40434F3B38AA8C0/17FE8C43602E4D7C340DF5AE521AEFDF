@@ -1,0 +1,10 @@
+﻿using Bajaj.Corporate.Events.Domain;
+
+namespace Bajaj.Corporate.Events.Application.Contracts;
+
+public interface IEmployeeRepository : ICommonRepository<Employee>
+{
+    Task<List<Employee>> GetByOrganizationIdAsync(int organizationId);
+    Task<List<Employee>> GetByDepartmentIdAsync(int departmentId);
+    Task<Employee?> GetByUserIdAsync(int userId);
+}

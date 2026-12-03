@@ -1,0 +1,95 @@
+﻿using Bajaj.Corporate.Events.Application.Contracts;
+using Bajaj.Corporate.Events.Domain;
+
+namespace Bajaj.Corporate.Events.Application.Services;
+
+public class EventRegistrationsService(
+    IEventRegistrationRepository _registrationRepository,
+    IEventRepository _eventRepository,
+    IEmployeeRepository _employeeRepository)
+{
+    public async Task<List<EventRegistration>> GetAllRegistrationsAsync()
+    {
+        return await _registrationRepository.GetAllAsync();
+    }
+
+    public async Task<EventRegistration?> GetRegistrationDetailsAsync(int id)
+    {
+        return await _registrationRepository.GetDetailsAsync(id);
+    }
+
+    public async Task<List<EventRegistration>> GetRegistrationsByEventAsync(int eventId)
+    {
+        return await _registrationRepository.GetByEventIdAsync(eventId);
+    }
+
+    public async Task<List<EventRegistration>> GetRegistrationsByEmployeeAsync(int employeeId)
+    {
+        return await _registrationRepository.GetByEmployeeIdAsync(employeeId);
+    }
+
+    public async Task<int> RegisterNewRegistrationAsync(EventRegistration registration)
+    {
+        var ev = await _eventRepository.GetDetailsAsync(registration.EventId);
+        var employee = await _employeeRepository.GetDetailsAsync(registration.EmployeeId);
+
+        if (ev == null || employee == null)
+        {
+            return 0;
+        }
+
+        if (ev.Status == EventStatus.Cancelled || ev.Status == EventStatus.Completed)
+        {
+            return 0;
+        }
+
+        if (ev.RegistrationDeadline.HasValue && DateTime.UtcNow > ev.RegistrationDeadline.Value)
+        {
+            return 0;
+        }
+
+        if (await _registrationRepository.IsEmployeeRegisteredAsync(registration.EventId, registration.EmployeeId))
+        {
+            return 0;
+        }
+
+        if (string.IsNullOrWhiteSpace(registration.QrCodeToken))
+        {
+            registration.QrCodeToken = Guid.NewGuid().ToString("N");
+        }
+
+        registration.RegisteredAt = DateTime.UtcNow;
+
+        if (ev.MaxAttendees.HasValue)
+        {
+            var activeCount = await _registrationRepository.GetActiveRegistrationCountAsync(ev.Id);
+            registration.Status = activeCount >= ev.MaxAttendees.Value
+                ? RegistrationStatus.Waitlisted
+                : RegistrationStatus.Registered;
+        }
+        else
+        {
+            registration.Status = RegistrationStatus.Registered;
+        }
+
+        return await _registrationRepository.AddAsync(registration);
+    }
+
+    public async Task<int> ModifyRegistrationAsync(EventRegistration registration)
+    {
+        var ev = await _eventRepository.GetDetailsAsync(registration.EventId);
+        var employee = await _employeeRepository.GetDetailsAsync(registration.EmployeeId);
+
+        if (ev == null || employee == null)
+        {
+            return 0;
+        }
+
+        return await _registrationRepository.UpdateAsync(registration);
+    }
+
+    public async Task<int> RemoveRegistrationAsync(int id)
+    {
+        return await _registrationRepository.DeleteAsync(id);
+    }
+}

@@ -1,0 +1,8 @@
+﻿using Bajaj.Corporate.Events.Domain;
+
+namespace Bajaj.Corporate.Events.Application.Contracts;
+
+public interface IOrganizationRepository : ICommonRepository<Organization>
+{
+    Task<Organization?> GetByDomainAsync(string domain);
+}

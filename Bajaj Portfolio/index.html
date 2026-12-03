@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bajaj Portfolio — Digital Financial Ecosystem</title>
+    <meta
+      name="description"
+      content="Institutional showcase and interactive analytics suite for the Bajaj Digital Financial Ecosystem across consumer lending, housing finance, insurance, and wealth management."
+    />
+    <meta property="og:title" content="Bajaj Portfolio — Digital Financial Ecosystem" />
+    <meta
+      property="og:description"
+      content="Explore consolidated ecosystem telemetry, subsidiary performance, portfolio allocation modeling, and interactive lending and wealth calculators."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <!-- Ambient atmospheric volumetric flares -->
+    <div class="ambient-canvas" aria-hidden="true">
+      <div class="ambient-flare flare-blue"></div>
+      <div class="ambient-flare flare-orange"></div>
+      <div class="ambient-flare flare-cyan"></div>
+    </div>
+
+    <div class="app-shell">
+      <!-- Strict 3-Zone Top Bar -->
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="#overview" class="brand-wordmark">Bajaj Portfolio</a>
+
+          <nav class="primary-nav" aria-label="Primary navigation">
+            <a href="#overview" class="nav-link">Overview</a>
+            <a href="#holdings" class="nav-link">Holdings</a>
+            <a href="#performance" class="nav-link">Performance</a>
+            <a href="#calculators" class="nav-link">Calculators</a>
+            <a href="#governance" class="nav-link">Governance</a>
+          </nav>
+
+          <div class="header-actions">
+            <button type="button" id="nav-inquiry-btn" class="btn btn-primary hide-xs">
+              Investor Inquiry
+            </button>
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="btn-icon mobile-only"
+              aria-label="Open menu"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer" hidden>
+          <nav class="mobile-nav" aria-label="Mobile navigation">
+            <a href="#overview" class="mobile-nav-link">Overview</a>
+            <a href="#holdings" class="mobile-nav-link">Holdings</a>
+            <a href="#performance" class="mobile-nav-link">Performance</a>
+            <a href="#calculators" class="mobile-nav-link">Calculators</a>
+            <a href="#governance" class="mobile-nav-link">Governance</a>
+            <button type="button" id="mobile-inquiry-btn" class="btn btn-primary btn-full">
+              Investor Inquiry
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <!-- Hero & Telemetry Overview -->
+        <section id="overview" class="section-hero">
+          <div class="container">
+            <div class="hero-grid">
+              <div class="hero-copy">
+                <div>
+                  <p class="eyebrow">Bajaj Group · Digital Financial Ecosystem · Established 1926</p>
+                  <h1 class="hero-title">
+                    Institutional stability engineered for digital financial velocity
+                  </h1>
+                  <p class="hero-subtitle">
+                    An integrated financial services architecture uniting consumer lending, prime
+                    housing mortgages, general and life protection, and capital-market wealth
+                    management across 4,180+ Indian cities.
+                  </p>
+                  <div class="hero-cta-row">
+                    <button type="button" id="hero-explore-btn" class="btn btn-primary btn-lg">
+                      <span>Explore Portfolio Entities</span>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                      </svg>
+                    </button>
+                    <button type="button" id="hero-planner-btn" class="btn btn-heritage btn-lg">
+                      Launch EMI &amp; SIP Planner
+                    </button>
+                  </div>
+                </div>
+
+                <div class="hero-meta-strip">
+                  <span>6 Operating Verticals</span>
+                  <span aria-hidden="true">·</span>
+                  <span>88.1M+ Franchise Customers</span>
+                  <span aria-hidden="true">·</span>
+                  <span>CRISIL AAA Rated Balance Sheet</span>
+                </div>
+              </div>
+
+              <!-- Elevated Level-2 Telemetry Card -->
+              <div class="hero-telemetry-col">
+                <div class="glass-panel-elevated telemetry-card">
+                  <div>
+                    <div class="telemetry-header">
+                      <span class="telemetry-kicker">Ecosystem Trajectory (FY21–FY26E)</span>
+                      <div class="segmented-tabs" role="tablist" aria-label="Telemetry metric selector" id="telemetry-tabs">
+                        <button type="button" role="tab" aria-selected="true" data-series="aum" class="segmented-tab is-active">AUM</button>
+                        <button type="button" role="tab" aria-selected="false" data-series="franchise" class="segmented-tab">Franchise</button>
+                        <button type="button" role="tab" aria-selected="false" data-series="pat" class="segmented-tab">PAT</button>
+                      </div>
+                    </div>
+
+                    <div class="telemetry-headline-row">
+                      <div>
+                        <p id="telemetry-label" class="muted-label">Consolidated AUM</p>
+                        <p id="telemetry-value" class="telemetry-value tabular-nums">₹3,54,820 Cr</p>
+                      </div>
+                      <div class="delta-chip tabular-nums">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                          <polyline points="17 6 23 6 23 12" />
+                        </svg>
+                        <span id="telemetry-delta">+26.4% YoY</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="telemetry-chart-wrap">
+                    <div id="hero-sparkline-container"></div>
+                  </div>
+
+                  <div class="telemetry-footer">
+                    <span>Hover data nodes to inspect fiscal periods</span>
+                    <span id="telemetry-unit" class="mono-unit tabular-nums">₹ Crore</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4-Column Full-Width KPI Strip -->
+            <div id="kpi-strip" class="kpi-strip"></div>
+          </div>
+        </section>
+
+        <!-- Section 01: Subsidiary Portfolio Grid -->
+        <section id="holdings" class="section-block">
+          <div class="container">
+            <div class="section-header-row">
+              <div>
+                <p class="section-index">01. Subsidiary Architecture</p>
+                <h2 class="section-title">Operating Companies &amp; Digital Platforms</h2>
+              </div>
+
+              <div class="filter-controls">
+                <div class="search-field-wrap">
+                  <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input
+                    type="search"
+                    id="entity-search"
+                    class="input-pill search-input"
+                    placeholder="Search entity, product, or ticker..."
+                    aria-label="Search ecosystem entities"
+                  />
+                </div>
+
+                <label class="sr-only" for="entity-sort">Sort subsidiaries</label>
+                <select id="entity-sort" class="select-pill">
+                  <option value="scale">Sort by Scale (AUM/GWP)</option>
+                  <option value="growth">Sort by YoY Growth</option>
+                  <option value="pat">Sort by Net Profit (PAT)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sector-tab-bar" role="tablist" aria-label="Filter holdings by sector" id="sector-tabs">
+              <button type="button" role="tab" aria-selected="true" data-sector="All" class="pill-tab is-active">All</button>
+              <button type="button" role="tab" aria-selected="false" data-sector="Lending & Credit" class="pill-tab">Lending &amp; Credit</button>
+              <button type="button" role="tab" aria-selected="false" data-sector="Insurance" class="pill-tab">Insurance</button>
+              <button type="button" role="tab" aria-selected="false" data-sector="Wealth & Markets" class="pill-tab">Wealth &amp; Markets</button>
+              <button type="button" role="tab" aria-selected="false" data-sector="Digital Platforms" class="pill-tab">Digital Platforms</button>
+            </div>
+
+            <div id="entity-grid" class="entity-grid"></div>
+          </div>
+        </section>
+
+        <!-- Section 02: Financial Ledger & Capital Allocation Modeler -->
+        <section id="performance" class="section-block">
+          <div class="container">
+            <div>
+              <p class="section-index">02. Financial Ledger &amp; Capital Allocation</p>
+              <h2 class="section-title">Consolidated Performance &amp; Portfolio Weighting</h2>
+            </div>
+
+            <div class="performance-grid">
+              <!-- Left 7 Cols: Sortable Benchmark Ledger -->
+              <div class="glass-panel ledger-card">
+                <div class="card-header-line">
+                  <div>
+                    <h3 class="card-heading">Subsidiary Benchmark Ledger</h3>
+                    <p class="card-subheading">Click column headers to sort · Select any row to inspect entity disclosures</p>
+                  </div>
+                  <span class="mono-badge">FY25 Audited · ₹ Crore</span>
+                </div>
+
+                <div class="table-scroll">
+                  <table class="ledger-table">
+                    <thead>
+                      <tr>
+                        <th>
+                          <button type="button" class="sort-th" data-sort="name">
+                            <span>Entity</span>
+                            <span aria-hidden="true">↕</span>
+                          </button>
+                        </th>
+                        <th class="text-right">
+                          <button type="button" class="sort-th align-right" data-sort="scaleValueCr">
+                            <span>AUM / GWP</span>
+                            <span aria-hidden="true">↕</span>
+                          </button>
+                        </th>
+                        <th class="text-right">
+                          <button type="button" class="sort-th align-right" data-sort="patCr">
+                            <span>PAT (FY25)</span>
+                            <span aria-hidden="true">↕</span>
+                          </button>
+                        </th>
+                        <th class="text-right">
+                          <button type="button" class="sort-th align-right" data-sort="yoyGrowthPct">
+                            <span>YoY Growth</span>
+                            <span aria-hidden="true">↕</span>
+                          </button>
+                        </th>
+                        <th class="text-right">Efficiency</th>
+                        <th class="text-right">Inspect</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ledger-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Right 5 Cols: Ecosystem Allocation Modeler -->
+              <div class="glass-panel-elevated allocator-card">
+                <div class="card-header-line">
+                  <div>
+                    <h3 class="card-heading">Ecosystem Allocation Modeler</h3>
+                    <p class="card-subheading">Model a custom multi-vertical Bajaj financial allocation</p>
+                  </div>
+                  <button type="button" id="reset-allocation-btn" class="btn btn-glass btn-sm">
+                    Reset
+                  </button>
+                </div>
+
+                <div id="allocator-body"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 03: Consumer EMI & Wealth SIP Planner -->
+        <section id="calculators" class="section-block">
+          <div class="container">
+            <div class="section-header-row">
+              <div>
+                <p class="section-index">03. Interactive Financial Workbench</p>
+                <h2 class="section-title">Lending EMI &amp; Wealth Compounding Planner</h2>
+              </div>
+
+              <div class="segmented-tabs segmented-tabs-lg" role="tablist" aria-label="Financial calculator mode" id="calc-mode-tabs">
+                <button type="button" role="tab" aria-selected="true" data-mode="emi" class="segmented-tab is-active">
+                  Consumer &amp; Home Loan EMI
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-mode="sip" class="segmented-tab">
+                  Mutual Fund SIP Projector
+                </button>
+              </div>
+            </div>
+
+            <div class="glass-panel calculator-shell">
+              <div class="calculator-controls">
+                <div id="calc-inputs-container" class="calc-inputs-stack"></div>
+
+                <div class="calc-action-row">
+                  <button type="button" id="toggle-schedule-btn" class="btn btn-glass btn-sm">
+                    View Annual Schedule
+                  </button>
+                  <button type="button" id="download-csv-btn" class="btn btn-glass btn-sm btn-accent-text">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span>Download CSV</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="calculator-results">
+                <div id="calc-summary-metrics" class="calc-summary-grid"></div>
+
+                <div class="proportion-block">
+                  <div class="proportion-labels">
+                    <span id="prop-label-left">Principal</span>
+                    <span id="prop-label-right">Interest</span>
+                  </div>
+                  <div class="proportion-track">
+                    <div id="prop-bar-left" class="prop-bar-left"></div>
+                    <div id="prop-bar-right" class="prop-bar-right"></div>
+                  </div>
+                </div>
+
+                <div class="calc-chart-block">
+                  <p id="calc-chart-title" class="muted-label">Annual Closing Principal Balance Curve (₹)</p>
+                  <div id="calc-sparkline-container"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="calc-schedule-panel" class="glass-panel schedule-panel" hidden>
+              <div class="card-header-line">
+                <h3 id="schedule-title" class="card-heading">Annual Loan Amortization Schedule</h3>
+                <span class="mono-badge">Figures in ₹ INR</span>
+              </div>
+              <div class="table-scroll schedule-scroll">
+                <table class="ledger-table mono-table">
+                  <thead id="schedule-thead"></thead>
+                  <tbody id="schedule-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 04: Risk Architecture & Investor Inquiry -->
+        <section id="governance" class="section-block">
+          <div class="container">
+            <div class="governance-grid">
+              <div class="governance-pillars-col">
+                <p class="section-index">04. Risk Architecture &amp; Governance</p>
+                <h2 class="section-title">Built on AAA Credit Discipline &amp; Balance-Sheet Resilience</h2>
+                <div id="governance-list" class="governance-list"></div>
+              </div>
+
+              <div id="investor-inquiry" class="glass-panel inquiry-card">
+                <h3 class="card-heading-lg">Request Institutional Brief</h3>
+                <p class="inquiry-intro">
+                  Connect with our investor relations or enterprise partnership desk for
+                  quarterly financial packs and API ecosystem documentation.
+                </p>
+
+                <div id="inquiry-success" class="inquiry-success" hidden></div>
+
+                <form id="inquiry-form" novalidate class="inquiry-form">
+                  <div class="form-field">
+                    <label for="inq-name">Full Name</label>
+                    <input id="inq-name" type="text" class="input-rect" placeholder="Ananya Deshmukh" />
+                    <p id="err-name" class="field-error" hidden></p>
+                  </div>
+
+                  <div class="form-two-col">
+                    <div class="form-field">
+                      <label for="inq-org">Institution / Firm</label>
+                      <input id="inq-org" type="text" class="input-rect" placeholder="Optional" />
+                    </div>
+                    <div class="form-field">
+                      <label for="inq-email">Work Email</label>
+                      <input id="inq-email" type="email" class="input-rect" placeholder="name@institution.com" />
+                      <p id="err-email" class="field-error" hidden></p>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="inq-focus">Ecosystem Desk</label>
+                    <select id="inq-focus" class="input-rect">
+                      <option value="Institutional Equity Research">Institutional Equity Research</option>
+                      <option value="Wholesale Debt &amp; Treasury">Wholesale Debt &amp; Treasury</option>
+                      <option value="Enterprise Lending &amp; API Partnership">Enterprise Lending &amp; API Partnership</option>
+                      <option value="Insurance Bancassurance &amp; Distribution">Insurance Bancassurance &amp; Distribution</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="inq-notes">Inquiry Scope</label>
+                    <textarea id="inq-notes" rows="3" class="input-rect" placeholder="Specify subsidiary disclosures, financial periods, or partnership details..."></textarea>
+                    <p id="err-notes" class="field-error" hidden></p>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-full btn-lg">
+                    Submit Brief Request
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Quiet Institutional Footer -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-top">
+            <div>
+              <p class="footer-brand">Bajaj Portfolio</p>
+              <p class="footer-tagline">
+                Digital Financial Ecosystem Showcase · Lending, Protection &amp; Capital Markets
+              </p>
+            </div>
+            <nav class="footer-nav" aria-label="Footer navigation">
+              <a href="#overview">Overview</a>
+              <a href="#holdings">Holdings</a>
+              <a href="#performance">Performance</a>
+              <a href="#calculators">Calculators</a>
+              <a href="#governance">Governance</a>
+            </nav>
+          </div>
+          <div class="footer-bottom">
+            <p>
+              Institutional portfolio benchmarks and interactive projections are presented for
+              analytical visualization and planning.
+            </p>
+            <p class="footer-copy">© 2026 Bajaj Portfolio Ecosystem</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Accessible Entity Deep-Dive Slide-Over Drawer -->
+    <div id="entity-drawer-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-entity-title" hidden>
+      <div class="drawer-panel" id="entity-drawer-panel">
+        <div id="drawer-content"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

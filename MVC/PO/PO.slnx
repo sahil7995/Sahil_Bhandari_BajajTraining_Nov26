@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Src/">
+    <Project Path="PO.Dal/PO.Dal.csproj" />
+    <Project Path="PO.Entities/PO.Entities.csproj" />
+  </Folder>
+  <Folder Name="/Tests/" />
+</Solution>

@@ -1,0 +1,92 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\ArrayExamples\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{21A69BD0-4992-44D4-B44D-F1880B23B080}|JaggedArray\\JaggedArray.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\arrayexamples\\jaggedarray\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{21A69BD0-4992-44D4-B44D-F1880B23B080}|JaggedArray\\JaggedArray.csproj|solutionrelative:jaggedarray\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{72FF46F0-C77A-449D-8AFB-D83DADBABBFF}|TwoDArray\\TwoDArray.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\arrayexamples\\twodarray\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{72FF46F0-C77A-449D-8AFB-D83DADBABBFF}|TwoDArray\\TwoDArray.csproj|solutionrelative:twodarray\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3256426B-6F8C-45EE-988A-8D29D88A4FF9}|OneDArray\\OneDArray.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\arrayexamples\\onedarray\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3256426B-6F8C-45EE-988A-8D29D88A4FF9}|OneDArray\\OneDArray.csproj|solutionrelative:onedarray\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3256426B-6F8C-45EE-988A-8D29D88A4FF9}|OneDArray\\OneDArray.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\arrayexamples\\onedarray\\orders.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3256426B-6F8C-45EE-988A-8D29D88A4FF9}|OneDArray\\OneDArray.csproj|solutionrelative:onedarray\\orders.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\ArrayExamples\\JaggedArray\\Program.cs",
+              "RelativeDocumentMoniker": "JaggedArray\\Program.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\ArrayExamples\\JaggedArray\\Program.cs",
+              "RelativeToolTip": "JaggedArray\\Program.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAMwBAAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T09:58:41.787Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\ArrayExamples\\TwoDArray\\Program.cs",
+              "RelativeDocumentMoniker": "TwoDArray\\Program.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\ArrayExamples\\TwoDArray\\Program.cs",
+              "RelativeToolTip": "TwoDArray\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T09:42:04.895Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Orders.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\ArrayExamples\\OneDArray\\Orders.cs",
+              "RelativeDocumentMoniker": "OneDArray\\Orders.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\ArrayExamples\\OneDArray\\Orders.cs",
+              "RelativeToolTip": "OneDArray\\Orders.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T09:36:04.568Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\ArrayExamples\\OneDArray\\Program.cs",
+              "RelativeDocumentMoniker": "OneDArray\\Program.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\ArrayExamples\\OneDArray\\Program.cs",
+              "RelativeToolTip": "OneDArray\\Program.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAswA8AAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T09:28:49.339Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

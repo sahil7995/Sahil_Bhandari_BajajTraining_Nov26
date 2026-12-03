@@ -1,0 +1,274 @@
+@model InvoiceVM
+@{
+    ViewData["Title"] = "Invoice - ShopEase";
+    double deliveryCharge = Model.GrandTotal >= 499 ? 0 : 49;
+    double netTotal = Model.GrandTotal + deliveryCharge;
+}
+
+<style>
+    .invoice-page-bg { background: #f1f3f5; min-height: 100vh; padding: 2rem 0; }
+    .success-banner { background: linear-gradient(135deg, #38a169, #2f855a); border-radius: 20px; padding: 2rem; color: white; text-align: center; margin-bottom: 2rem; }
+    .success-banner .check { font-size: 4rem; }
+    .success-banner h2 { font-weight: 900; }
+    .success-banner p { opacity: 0.9; }
+
+    /* Invoice Box */
+    #invoiceBox {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+        overflow: hidden;
+        max-width: 800px;
+        margin: 0 auto 2rem;
+    }
+    .invoice-header {
+        background: linear-gradient(135deg, #1a1a2e, #0f3460);
+        padding: 2rem 2.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .invoice-logo { color: white; font-size: 1.8rem; font-weight: 900; }
+    .invoice-logo span { color: #ff6b35; }
+    .invoice-logo small { display: block; color: rgba(255,255,255,0.6); font-size: 0.75rem; font-weight: 400; }
+    .invoice-meta { color: rgba(255,255,255,0.85); text-align: right; font-size: 0.85rem; }
+    .invoice-meta strong { display: block; font-size: 1.1rem; color: white; }
+    .invoice-num { background: #ff6b35; color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; display: inline-block; }
+
+    /* Payment badge */
+    .payment-badge { background: #f0fff4; border: 1px solid #c6f6d5; border-radius: 12px; padding: 1rem 2rem; display: flex; align-items: center; gap: 1rem; margin: 1.5rem 2.5rem; }
+    .payment-badge .status { color: #38a169; font-weight: 700; font-size: 1rem; }
+    .payment-badge .pid { font-size: 0.8rem; color: #718096; }
+
+    /* Customer section */
+    .invoice-section { padding: 1rem 2.5rem; }
+    .invoice-section-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #718096; font-weight: 700; margin-bottom: 0.5rem; }
+    .invoice-section h6 { font-weight: 700; color: #1a1a2e; margin: 0; }
+    .invoice-section p { margin: 0; color: #718096; font-size: 0.85rem; }
+
+    /* Table */
+    .invoice-table { margin: 1rem 2.5rem; }
+    .invoice-table table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .invoice-table th { background: #f8f9fa; padding: 0.8rem; text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #718096; border-bottom: 2px solid #eee; }
+    .invoice-table td { padding: 0.9rem 0.8rem; border-bottom: 1px solid #f1f3f5; color: #2d3748; vertical-align: middle; }
+    .invoice-table tr:last-child td { border-bottom: none; }
+    .product-cell .pname { font-weight: 600; }
+    .product-cell .pmeta { font-size: 0.75rem; color: #718096; }
+
+    /* Totals */
+    .invoice-totals { margin: 0 2.5rem; border-top: 2px solid #eee; padding-top: 1rem; padding-bottom: 1.5rem; }
+    .total-line { display: flex; justify-content: space-between; padding: 0.4rem 0; font-size: 0.9rem; }
+    .total-line.grand { font-size: 1.2rem; font-weight: 800; color: #1a1a2e; border-top: 2px solid #eee; padding-top: 0.8rem; margin-top: 0.3rem; }
+    .total-line.saving { color: #38a169; font-weight: 600; }
+
+    /* Footer strip */
+    .invoice-footer { background: #f8f9fa; padding: 1.5rem 2.5rem; text-align: center; border-top: 1px solid #eee; }
+    .invoice-footer p { color: #718096; font-size: 0.8rem; margin: 0; }
+
+    /* Action buttons */
+    .action-row { display: flex; gap: 1rem; justify-content: center; max-width: 800px; margin: 0 auto; flex-wrap: wrap; }
+    .btn-download { background: linear-gradient(135deg, #ff6b35, #e55a28); color: white; border: none; padding: 0.9rem 2rem; font-size: 1rem; font-weight: 700; border-radius: 14px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+    .btn-download:hover { color: white; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,107,53,0.4); }
+    .btn-print { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 0.9rem 2rem; font-size: 1rem; font-weight: 700; border-radius: 14px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+    .btn-print:hover { color: white; transform: translateY(-2px); }
+    .btn-shop { background: white; color: #2d3748; border: 2px solid #e2e8f0; padding: 0.9rem 2rem; font-size: 1rem; font-weight: 700; border-radius: 14px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+    .btn-shop:hover { border-color: #ff6b35; color: #ff6b35; transform: translateY(-2px); }
+
+    @@media print {
+        body > * { display: none !important; }
+        body > .invoice-page-bg { display: block !important; }
+        .invoice-page-bg > * { display: none !important; }
+        .invoice-page-bg > #printableInvoice { display: block !important; }
+        .no-print { display: none !important; }
+        #invoiceBox { box-shadow: none; border-radius: 0; max-width: 100%; }
+        .invoice-page-bg { background: white; padding: 0; }
+    }
+</style>
+
+<div class="invoice-page-bg">
+    <div class="container" id="printableInvoice">
+        <!-- SUCCESS BANNER (no-print) -->
+        <div class="success-banner no-print">
+            <div class="check">&#x2705;</div>
+            <h2>Payment Successful!</h2>
+            <p>Your order has been confirmed. Thank you for shopping with ShopEase!</p>
+            <div class="mt-2 small" style="opacity:0.8;">Payment ID: <strong>@Model.PaymentId</strong></div>
+        </div>
+
+        <!-- INVOICE BOX -->
+        <div id="invoiceBox">
+            <!-- Header -->
+            <div class="invoice-header">
+                <div>
+                    <div class="invoice-logo">Shop<span>Ease</span> <small>Footwear & Fashion</small></div>
+                    <div style="color:rgba(255,255,255,0.65);font-size:0.8rem;margin-top:0.5rem;">
+                        support@shopease.in | +91 98765 43210
+                    </div>
+                </div>
+                <div class="invoice-meta">
+                    <strong>INVOICE</strong>
+                    <div class="invoice-num mt-1">@Model.InvoiceNumber</div>
+                    <div class="mt-2">Date: @Model.InvoiceDate.ToString("dd MMM yyyy, HH:mm")</div>
+                </div>
+            </div>
+
+            <!-- Payment Confirmed -->
+            <div class="payment-badge">
+                <span style="font-size:1.5rem;">&#x2705;</span>
+                <div>
+                    <div class="status">&#x2714; Payment Confirmed</div>
+                    <div class="pid">Payment ID: @Model.PaymentId</div>
+                </div>
+            </div>
+
+            <!-- Customer & Order Info -->
+            <div class="row mx-0">
+                <div class="col-6">
+                    <div class="invoice-section">
+                        <div class="invoice-section-title">Bill To</div>
+                        <h6>@Model.CustomerName</h6>
+                        <p>@Model.CustomerEmail</p>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="invoice-section">
+                        <div class="invoice-section-title">Invoice Details</div>
+                        <p><strong>Invoice No:</strong> @Model.InvoiceNumber</p>
+                        <p><strong>Date:</strong> @Model.InvoiceDate.ToString("dd MMMM yyyy")</p>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="margin: 0 2.5rem;" />
+
+            <!-- Table -->
+            <div class="invoice-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Product</th>
+                            <th>Size</th>
+                            <th>Qty</th>
+                            <th>Unit Price</th>
+                            <th>Disc</th>
+                            <th style="text-align:right;">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int sno = 1; }
+                        @foreach (var item in Model.CartItems)
+                        {
+                            <tr>
+                                <td>@sno</td>
+                                <td class="product-cell">
+                                    <div class="pname">@item.ProductName</div>
+                                    <div class="pmeta">@item.CategoryName</div>
+                                </td>
+                                <td>UK @item.Size</td>
+                                <td>@item.Quantity</td>
+                                <td>&#x20B9;@item.Price.ToString("N0")</td>
+                                <td>@item.Discount%</td>
+                                <td style="text-align:right;font-weight:700;">&#x20B9;@item.TotalPrice.ToString("N2")</td>
+                            </tr>
+                            sno++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Totals -->
+            <div class="invoice-totals">
+                <div class="total-line">
+                    <span>Subtotal</span>
+                    <span>&#x20B9;@Model.CartItems.Sum(i => i.OriginalTotal).ToString("N2")</span>
+                </div>
+                <div class="total-line saving">
+                    <span>&#x2714; Discount Savings</span>
+                    <span>- &#x20B9;@Model.CartItems.Sum(i => i.Savings).ToString("N2")</span>
+                </div>
+                <div class="total-line">
+                    <span>Delivery</span>
+                    <span>@(deliveryCharge == 0 ? "FREE" : "₹" + deliveryCharge)</span>
+                </div>
+                <div class="total-line grand">
+                    <span>Grand Total</span>
+                    <span>&#x20B9;@netTotal.ToString("N2")</span>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="invoice-footer">
+                <p>Thank you for your purchase! &#x2764; This is a computer-generated invoice and does not require a signature.</p>
+                <p class="mt-1">For returns/queries: support@shopease.in | Terms apply. All prices inclusive of GST.</p>
+            </div>
+        </div>
+
+        <!-- ACTION BUTTONS (no-print) -->
+        <div class="action-row mt-3 no-print">
+            <button onclick="downloadPDF()" class="btn-download">
+                <i class="fa fa-file-pdf"></i> Download PDF
+            </button>
+            <button onclick="window.print()" class="btn-print">
+                <i class="fa fa-print"></i> Print Invoice
+            </button>
+            <a asp-area="Products" asp-controller="Home" asp-action="Index" class="btn-shop">
+                <i class="fa fa-shopping-bag"></i> Continue Shopping
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        async function downloadPDF() {
+            const btn = document.querySelector('.btn-download');
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Generating...';
+            btn.disabled = true;
+
+            try {
+                const element = document.getElementById('invoiceBox');
+                const canvas = await html2canvas(element, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#ffffff',
+                    scrollX: 0,
+                    scrollY: -window.scrollY
+                });
+
+                const imgData = canvas.toDataURL('image/png');
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
+                const imgWidth = pageWidth;
+                const imgHeight = (canvas.height * pageWidth) / canvas.width;
+
+                let heightLeft = imgHeight;
+                let position = 0;
+
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+
+                while (heightLeft > 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+
+                pdf.save('ShopEase-Invoice-@(Model.InvoiceNumber).pdf');
+            } catch (err) {
+                alert('Error generating PDF: ' + err.message);
+            } finally {
+                btn.innerHTML = originalHtml;
+                btn.disabled = false;
+            }
+        }
+    </script>
+}

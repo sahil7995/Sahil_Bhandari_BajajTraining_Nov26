@@ -1,0 +1,128 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\InterfaceExamples\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{607EEEBE-ADC2-4A33-8556-17BBA2BAA584}|InterfaceExamples.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\interfaceexamples\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{607EEEBE-ADC2-4A33-8556-17BBA2BAA584}|InterfaceExamples.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{607EEEBE-ADC2-4A33-8556-17BBA2BAA584}|InterfaceExamples.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\interfaceexamples\\science.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{607EEEBE-ADC2-4A33-8556-17BBA2BAA584}|InterfaceExamples.csproj|solutionrelative:science.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{607EEEBE-ADC2-4A33-8556-17BBA2BAA584}|InterfaceExamples.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\interfaceexamples\\iscience.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{607EEEBE-ADC2-4A33-8556-17BBA2BAA584}|InterfaceExamples.csproj|solutionrelative:iscience.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{607EEEBE-ADC2-4A33-8556-17BBA2BAA584}|InterfaceExamples.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\interfaceexamples\\ibiology.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{607EEEBE-ADC2-4A33-8556-17BBA2BAA584}|InterfaceExamples.csproj|solutionrelative:ibiology.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{607EEEBE-ADC2-4A33-8556-17BBA2BAA584}|InterfaceExamples.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\interfaceexamples\\ichemistry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{607EEEBE-ADC2-4A33-8556-17BBA2BAA584}|InterfaceExamples.csproj|solutionrelative:ichemistry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{607EEEBE-ADC2-4A33-8556-17BBA2BAA584}|InterfaceExamples.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\interfaceexamples\\iphysics.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{607EEEBE-ADC2-4A33-8556-17BBA2BAA584}|InterfaceExamples.csproj|solutionrelative:iphysics.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Science.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\InterfaceExamples\\Science.cs",
+              "RelativeDocumentMoniker": "Science.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\InterfaceExamples\\Science.cs",
+              "RelativeToolTip": "Science.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T11:49:23.737Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IScience.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\InterfaceExamples\\IScience.cs",
+              "RelativeDocumentMoniker": "IScience.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\InterfaceExamples\\IScience.cs",
+              "RelativeToolTip": "IScience.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T11:46:43.778Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IBiology.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\InterfaceExamples\\IBiology.cs",
+              "RelativeDocumentMoniker": "IBiology.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\InterfaceExamples\\IBiology.cs",
+              "RelativeToolTip": "IBiology.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T11:45:41.719Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "IChemistry.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\InterfaceExamples\\IChemistry.cs",
+              "RelativeDocumentMoniker": "IChemistry.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\InterfaceExamples\\IChemistry.cs",
+              "RelativeToolTip": "IChemistry.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T11:44:55.768Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IPhysics.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\InterfaceExamples\\IPhysics.cs",
+              "RelativeDocumentMoniker": "IPhysics.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\InterfaceExamples\\IPhysics.cs",
+              "RelativeToolTip": "IPhysics.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T11:43:13.861Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\InterfaceExamples\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\InterfaceExamples\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T11:40:53.81Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

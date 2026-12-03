@@ -1,0 +1,321 @@
+﻿@model IEnumerable<YourCartVM>
+@{
+    ViewData["Title"] = "Your Cart - ShopEase";
+    var items = Model?.ToList() ?? new List<YourCartVM>();
+    double grandTotal = items.Sum(i => i.TotalPrice);
+    double totalSavings = items.Sum(i => i.Savings);
+    double originalTotal = items.Sum(i => i.OriginalTotal);
+}
+
+<style>
+    .cart-page { background: #f1f3f5; min-height: 100vh; }
+    .cart-hero { background: linear-gradient(135deg, #1a1a2e, #0f3460); padding: 2.5rem 0; color: white; }
+    .cart-hero h1 { font-weight: 900; }
+
+    /* Cart Item Card */
+    .cart-item-card {
+        background: white;
+        border-radius: 20px;
+        padding: 1.2rem 1.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        transition: box-shadow 0.3s;
+    }
+    .cart-item-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+
+    .cart-item-img {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        border-radius: 14px;
+        background: #f8f9fa;
+        padding: 0.5rem;
+        flex-shrink: 0;
+    }
+    .cart-item-emoji {
+        width: 100px;
+        height: 100px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #667eea22, #764ba222);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        flex-shrink: 0;
+    }
+
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-info .category { font-size: 0.75rem; color: #ff6b35; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .cart-item-info .name { font-size: 1rem; font-weight: 700; color: #1a1a2e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cart-item-info .size-tag { font-size: 0.8rem; color: #718096; background: #f1f3f5; padding: 0.2rem 0.6rem; border-radius: 10px; display: inline-block; margin-top: 0.3rem; }
+
+    /* Price in cart */
+    .cart-price-col { text-align: center; min-width: 110px; }
+    .cart-price-mrp { font-size: 0.8rem; color: #aaa; text-decoration: line-through; }
+    .cart-price-selling { font-size: 1.1rem; font-weight: 800; color: #1a1a2e; }
+    .cart-price-off { font-size: 0.75rem; color: #38a169; font-weight: 600; }
+
+    /* Quantity control */
+    .qty-control { display: flex; align-items: center; gap: 0; border: 2px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+    .qty-btn {
+        width: 36px; height: 36px;
+        border: none;
+        background: #f8f9fa;
+        color: #2d3748;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .qty-btn:hover:not(:disabled) { background: #ff6b35; color: white; }
+    .qty-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .qty-display { width: 36px; text-align: center; font-weight: 700; font-size: 0.95rem; color: #2d3748; }
+
+    /* Delete button */
+    .btn-delete {
+        width: 36px; height: 36px;
+        border: none;
+        background: #fff5f5;
+        color: #e53e3e;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.95rem;
+    }
+    .btn-delete:hover { background: #e53e3e; color: white; }
+
+    /* Totals card */
+    .cart-total-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        padding: 1.5rem;
+        position: sticky;
+        top: 80px;
+    }
+    .total-row { display: flex; justify-content: space-between; padding: 0.5rem 0; font-size: 0.95rem; }
+    .total-row.savings { color: #38a169; font-weight: 600; }
+    .total-row.grand { font-size: 1.2rem; font-weight: 800; color: #1a1a2e; border-top: 2px solid #eee; padding-top: 1rem; margin-top: 0.5rem; }
+
+    /* Checkout button */
+    .btn-checkout {
+        display: block;
+        width: 100%;
+        background: linear-gradient(135deg, #ff6b35, #e55a28);
+        color: white;
+        border: none;
+        padding: 1rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+        border-radius: 14px;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(255,107,53,0.35);
+    }
+    .btn-checkout:hover { color: white; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,107,53,0.5); }
+
+    /* Empty cart state */
+    .empty-cart { text-align: center; background: white; border-radius: 20px; padding: 4rem 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .empty-cart .icon { font-size: 6rem; margin-bottom: 1rem; }
+
+    /* Offer strip */
+    .offer-strip { background: linear-gradient(135deg, #38a16920, #2f855a10); border: 1px solid #38a16930; border-radius: 12px; padding: 0.8rem 1rem; display: flex; align-items: center; gap: 0.8rem; font-size: 0.85rem; color: #2f855a; margin-bottom: 1rem; }
+</style>
+
+<div class="cart-page">
+    <!-- HERO -->
+    <div class="cart-hero">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div>
+                    <h1 class="mb-1"><i class="fa fa-shopping-cart me-2"></i> Your Cart</h1>
+                    <p class="mb-0 opacity-75">@items.Count item(s) in your cart</p>
+                </div>
+                @if (items.Any())
+                {
+                    <a asp-area="Carts" asp-controller="Home" asp-action="EmptyMyCart"
+                       onclick="return confirm('Are you sure you want to empty your cart?')"
+                       class="btn btn-outline-light rounded-pill px-4">
+                        <i class="fa fa-trash me-2"></i> Empty Cart
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-4">
+        @if (TempData["CartError"] != null)
+        {
+            <div class="alert alert-warning alert-dismissible fade show rounded-4 mb-3 border-0 shadow-sm" role="alert" style="background: #fff3cd; color: #856404;">
+                <div class="d-flex align-items-center">
+                    <i class="fa fa-exclamation-triangle fa-lg me-3"></i>
+                    <div>@TempData["CartError"]</div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (TempData["CartMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show rounded-pill mb-3" role="alert">
+                <i class="fa fa-check-circle me-2"></i> @TempData["CartMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (items.Any())
+        {
+            <div class="row g-4">
+                <!-- CART ITEMS -->
+                <div class="col-lg-8">
+                    <!-- Free delivery strip -->
+                    @if (grandTotal < 499)
+                    {
+                        double remaining = 499 - grandTotal;
+                        <div class="offer-strip">
+                            <i class="fa fa-truck"></i>
+                            <span>Add items worth <strong>&#x20B9;@remaining.ToString("N0")</strong> more for <strong>FREE delivery!</strong></span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="offer-strip">
+                            <i class="fa fa-check-circle"></i>
+                            <span>&#x1F389; Congratulations! You qualify for <strong>FREE delivery!</strong></span>
+                        </div>
+                    }
+
+                    @foreach (var item in items)
+                    {
+                        <div class="cart-item-card">
+                            <!-- Image -->
+                            @if (!string.IsNullOrEmpty(item.Picture))
+                            {
+                                <img src="~/@Url.Content(item.Picture)" alt="@item.ProductName" class="cart-item-img" />
+                            }
+                            else
+                            {
+                                <div class="cart-item-emoji">&#x1F45F;</div>
+                            }
+
+                            <!-- Info -->
+                            <div class="cart-item-info">
+                                <div class="category">@item.CategoryName</div>
+                                <div class="name" title="@item.ProductName">@item.ProductName</div>
+                                <span class="size-tag">UK Size: @item.Size</span>
+                                @if (item.Discount > 0)
+                                {
+                                    <span class="size-tag ms-1" style="background:#fff3ef;color:#ff6b35;">@item.Discount% OFF</span>
+                                }
+                            </div>
+
+                            <!-- Price -->
+                            <div class="cart-price-col d-none d-md-block">
+                                <div class="cart-price-mrp">&#x20B9;@item.Price.ToString("N0")</div>
+                                <div class="cart-price-selling">&#x20B9;@item.DiscountedUnitPrice.ToString("N0")</div>
+                                @if (item.Discount > 0)
+                                {
+                                    <div class="cart-price-off">Save @item.Discount%</div>
+                                }
+                            </div>
+
+                            <!-- Quantity Control -->
+                            <div class="d-flex flex-column align-items-center gap-2">
+                                <form asp-area="Carts" asp-controller="Home" asp-action="UpdateQuantity" method="post" class="d-flex align-items-center gap-1">
+                                    <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                    <div class="qty-control">
+                                        <button type="submit" name="delta" value="-1" class="qty-btn" @(item.Quantity <= 1 ? "disabled" : "")>
+                                            &minus;
+                                        </button>
+                                        <span class="qty-display">@item.Quantity</span>
+                                        <button type="submit" name="delta" value="1" class="qty-btn" @(item.Quantity >= 10 ? "disabled" : "")>
+                                            &#43;
+                                        </button>
+                                    </div>
+                                </form>
+                                <div class="fw-bold small text-muted">Total: <span style="color:#ff6b35;">&#x20B9;@item.TotalPrice.ToString("N0")</span></div>
+                                <a asp-area="Carts" asp-controller="Home" asp-action="RemoveCartItem"
+                                   asp-route-cartItemId="@item.CartItemId"
+                                   class="btn-delete" title="Remove item"
+                                   onclick="return confirm('Remove this item?')">
+                                    <i class="fa fa-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- ORDER SUMMARY -->
+                <div class="col-lg-4">
+                    <div class="cart-total-card">
+                        <h5 class="fw-bold mb-3">&#x1F4CB; Order Summary</h5>
+
+                        <div class="total-row">
+                            <span>Price (@items.Count items)</span>
+                            <span>&#x20B9;@originalTotal.ToString("N0")</span>
+                        </div>
+                        @if (totalSavings > 0)
+                        {
+                            <div class="total-row savings">
+                                <span>&#x2714; Discount Savings</span>
+                                <span>- &#x20B9;@totalSavings.ToString("N0")</span>
+                            </div>
+                        }
+                        <div class="total-row">
+                            <span>Delivery Charges</span>
+                            @if (grandTotal >= 499)
+                            {
+                                <span class="text-success fw-bold">FREE</span>
+                            }
+                            else
+                            {
+                                <span>&#x20B9;49</span>
+                            }
+                        </div>
+                        <div class="total-row grand">
+                            <span>Grand Total</span>
+                            <span>&#x20B9;@grandTotal.ToString("N0")</span>
+                        </div>
+                        @if (totalSavings > 0)
+                        {
+                            <div class="text-center text-success small fw-bold mb-3">
+                                &#x1F389; You are saving &#x20B9;@totalSavings.ToString("N0") on this order!
+                            </div>
+                        }
+
+                        <a asp-area="Carts" asp-controller="Home" asp-action="Checkout" class="btn-checkout">
+                            <i class="fa fa-lock me-2"></i> Secure Checkout
+                        </a>
+                        <div class="text-center small text-muted mt-2">
+                            <i class="fa fa-shield-alt me-1"></i> Safe &amp; Encrypted payment via Razorpay
+                        </div>
+
+                        <hr class="my-3">
+                        <a asp-area="Products" asp-controller="Home" asp-action="Index"
+                           class="btn btn-outline-secondary w-100 rounded-pill">
+                            <i class="fa fa-arrow-left me-2"></i> Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="empty-cart">
+                <div class="icon">&#x1F6D2;</div>
+                <h3 class="fw-bold text-muted">Your cart is empty!</h3>
+                <p class="text-muted">Looks like you haven't added anything yet. Explore our amazing products!</p>
+                <a asp-area="Products" asp-controller="Home" asp-action="Index"
+                   class="btn btn-warning rounded-pill px-5 py-2 fw-bold mt-2">
+                    <i class="fa fa-shopping-bag me-2"></i> Start Shopping
+                </a>
+            </div>
+        }
+    </div>
+</div>

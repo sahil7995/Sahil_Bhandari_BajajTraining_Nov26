@@ -1,0 +1,180 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\differenttypesofclasses\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\differenttypesofclasses\\parent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|solutionrelative:parent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\differenttypesofclasses\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|solutionrelative:customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\differenttypesofclasses\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|solutionrelative:order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\differenttypesofclasses\\counter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|solutionrelative:counter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\differenttypesofclasses\\advancedmath2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|solutionrelative:advancedmath2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\differenttypesofclasses\\advancedmath1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|solutionrelative:advancedmath1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\differenttypesofclasses\\primecustomer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|solutionrelative:primecustomer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\differenttypesofclasses\\person.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9174492E-9FA6-5947-806B-B331E636B172}|DifferentTypesOfClasses.csproj|solutionrelative:person.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Order.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\Order.cs",
+              "RelativeDocumentMoniker": "Order.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\Order.cs",
+              "RelativeToolTip": "Order.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T06:50:29.875Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AdvancedMath2.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\AdvancedMath2.cs",
+              "RelativeDocumentMoniker": "AdvancedMath2.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\AdvancedMath2.cs",
+              "RelativeToolTip": "AdvancedMath2.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T06:27:38.372Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AdvancedMath1.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\AdvancedMath1.cs",
+              "RelativeDocumentMoniker": "AdvancedMath1.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\AdvancedMath1.cs",
+              "RelativeToolTip": "AdvancedMath1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T06:25:13.934Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Parent.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\Parent.cs",
+              "RelativeDocumentMoniker": "Parent.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\Parent.cs",
+              "RelativeToolTip": "Parent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T11:34:22.405Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PrimeCustomer.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\PrimeCustomer.cs",
+              "RelativeDocumentMoniker": "PrimeCustomer.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\PrimeCustomer.cs",
+              "RelativeToolTip": "PrimeCustomer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T10:54:56.137Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Customer.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\Customer.cs",
+              "RelativeDocumentMoniker": "Customer.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\Customer.cs",
+              "RelativeToolTip": "Customer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T10:50:10.564Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Person.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\Person.cs",
+              "RelativeDocumentMoniker": "Person.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\Person.cs",
+              "RelativeToolTip": "Person.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T10:38:58.643Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAswBcAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T10:34:47.181Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Counter.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\Counter.cs",
+              "RelativeDocumentMoniker": "Counter.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\DifferentTypesOfClasses\\Counter.cs",
+              "RelativeToolTip": "Counter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T06:34:26.866Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

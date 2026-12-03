@@ -1,0 +1,33 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Something Went Wrong - ShopEase";
+}
+
+<div class="container py-5 text-center">
+    <div class="card border-0 shadow-sm p-5 mx-auto" style="max-width: 600px; border-radius: 20px; background: white;">
+        <div class="mb-4">
+            <span style="font-size: 4rem; color: #e53e3e;">&#x26A0;&#xFE0F;</span>
+        </div>
+        <h2 class="fw-bold mb-3 text-dark">Something Went Wrong</h2>
+        <p class="text-muted mb-4 lead fs-6">
+            We're sorry, but an unexpected error occurred while processing your request.
+            Our technical team has been notified and is looking into it. Please try again shortly.
+        </p>
+        
+        @if (Model?.ShowRequestId ?? false)
+        {
+            <div class="alert alert-light border small text-muted mb-4 py-2">
+                <strong>Reference ID:</strong> <code>@Model.RequestId</code>
+            </div>
+        }
+
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="/" class="btn btn-primary rounded-pill px-4">
+                <i class="fa fa-home me-2"></i> Back to Home
+            </a>
+            <a asp-area="Carts" asp-controller="Home" asp-action="YourCart" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fa fa-shopping-cart me-2"></i> View Cart
+            </a>
+        </div>
+    </div>
+</div>

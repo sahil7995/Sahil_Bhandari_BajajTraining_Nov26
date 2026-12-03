@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ConsoleExplorer/ConsoleExplorer.csproj" />
+  <Project Path="FileClassExamples/FileClassExamples.csproj" />
+</Solution>

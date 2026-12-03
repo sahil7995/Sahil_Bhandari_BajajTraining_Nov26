@@ -1,0 +1,17 @@
+﻿using Bajaj.Corporate.Events.Application.Contracts;
+using Bajaj.Corporate.Events.Dal;
+using Bajaj.Corporate.Events.Domain;
+using Microsoft.EntityFrameworkCore;
+
+namespace Bajaj.Corporate.Events.Infrastructure;
+
+public class OrganizationRepository(BajaCorporateDbContext dbContext)
+    : CommonRepository<Organization>(dbContext), IOrganizationRepository
+{
+    public async Task<Organization?> GetByDomainAsync(string domain)
+    {
+        return await _bajaCorporateDbContext.Organizations
+            .AsNoTracking()
+            .FirstOrDefaultAsync(o => o.Domain == domain);
+    }
+}

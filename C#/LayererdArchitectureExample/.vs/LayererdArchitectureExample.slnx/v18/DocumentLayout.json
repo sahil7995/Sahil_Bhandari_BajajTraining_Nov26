@@ -1,0 +1,110 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\LayererdArchitectureExample\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{67DAAB4F-E913-409F-92DD-27700BCA8E82}|BajajCalculation\\BajajCalculation.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\layererdarchitectureexample\\bajajcalculation\\maharashtra.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{67DAAB4F-E913-409F-92DD-27700BCA8E82}|BajajCalculation\\BajajCalculation.csproj|solutionrelative:bajajcalculation\\maharashtra.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67DAAB4F-E913-409F-92DD-27700BCA8E82}|BajajCalculation\\BajajCalculation.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\layererdarchitectureexample\\bajajcalculation\\tamilnadu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{67DAAB4F-E913-409F-92DD-27700BCA8E82}|BajajCalculation\\BajajCalculation.csproj|solutionrelative:bajajcalculation\\tamilnadu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6514480B-28A4-47EA-BF25-C5BC2E0701D0}|BajajLoanApp\\BajajLoanApp.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\layererdarchitectureexample\\bajajloanapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6514480B-28A4-47EA-BF25-C5BC2E0701D0}|BajajLoanApp\\BajajLoanApp.csproj|solutionrelative:bajajloanapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67DAAB4F-E913-409F-92DD-27700BCA8E82}|BajajCalculation\\BajajCalculation.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\layererdarchitectureexample\\bajajcalculation\\foreignsales.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{67DAAB4F-E913-409F-92DD-27700BCA8E82}|BajajCalculation\\BajajCalculation.csproj|solutionrelative:bajajcalculation\\foreignsales.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67DAAB4F-E913-409F-92DD-27700BCA8E82}|BajajCalculation\\BajajCalculation.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\bajaj training\\c#\\layererdarchitectureexample\\bajajcalculation\\sales.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{67DAAB4F-E913-409F-92DD-27700BCA8E82}|BajajCalculation\\BajajCalculation.csproj|solutionrelative:bajajcalculation\\sales.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TamilNadu.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\LayererdArchitectureExample\\BajajCalculation\\TamilNadu.cs",
+              "RelativeDocumentMoniker": "BajajCalculation\\TamilNadu.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\LayererdArchitectureExample\\BajajCalculation\\TamilNadu.cs",
+              "RelativeToolTip": "BajajCalculation\\TamilNadu.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T10:52:28.76Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Maharashtra.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\LayererdArchitectureExample\\BajajCalculation\\Maharashtra.cs",
+              "RelativeDocumentMoniker": "BajajCalculation\\Maharashtra.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\LayererdArchitectureExample\\BajajCalculation\\Maharashtra.cs",
+              "RelativeToolTip": "BajajCalculation\\Maharashtra.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T10:51:31.318Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\LayererdArchitectureExample\\BajajLoanApp\\Program.cs",
+              "RelativeDocumentMoniker": "BajajLoanApp\\Program.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\LayererdArchitectureExample\\BajajLoanApp\\Program.cs",
+              "RelativeToolTip": "BajajLoanApp\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T10:19:50.587Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ForeignSales.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\LayererdArchitectureExample\\BajajCalculation\\ForeignSales.cs",
+              "RelativeDocumentMoniker": "BajajCalculation\\ForeignSales.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\LayererdArchitectureExample\\BajajCalculation\\ForeignSales.cs",
+              "RelativeToolTip": "BajajCalculation\\ForeignSales.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T10:15:30.499Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Sales.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\LayererdArchitectureExample\\BajajCalculation\\Sales.cs",
+              "RelativeDocumentMoniker": "BajajCalculation\\Sales.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Bajaj Training\\C#\\LayererdArchitectureExample\\BajajCalculation\\Sales.cs",
+              "RelativeToolTip": "BajajCalculation\\Sales.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T10:09:18.939Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

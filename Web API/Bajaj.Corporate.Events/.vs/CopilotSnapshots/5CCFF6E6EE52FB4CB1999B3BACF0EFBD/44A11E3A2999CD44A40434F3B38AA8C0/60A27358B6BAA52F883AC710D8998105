@@ -1,0 +1,37 @@
+﻿using Bajaj.Corporate.Events.Application.Contracts;
+using Bajaj.Corporate.Events.Domain;
+
+namespace Bajaj.Corporate.Events.Application.Services;
+
+public class RolesService
+{
+    private readonly ICommonRepository<Role> _commonRepository;
+
+    public RolesService(ICommonRepository<Role> commonRepository)
+    {
+        _commonRepository = commonRepository;
+    }
+
+    public async Task<List<Role>> GetAllRolesAsync()
+    {
+        return await _commonRepository.GetAllAsync();
+    }
+
+    public async Task<Role?> GetRoleDetailsAsync(int id)
+    {
+        return await _commonRepository.GetDetailsAsync(id);
+    }
+    public async Task<int> RegisterNewRoleAsync(Role role)
+    {
+        return await _commonRepository.AddAsync(role);
+    }
+    public async Task<int> ModifyRoleAsync(Role role)
+    {
+        return await _commonRepository.UpdateAsync(role);
+    }
+    public async Task<int> RemoveRoleAsync(int id)
+    {
+        return await _commonRepository.DeleteAsync(id);
+    }
+
+}

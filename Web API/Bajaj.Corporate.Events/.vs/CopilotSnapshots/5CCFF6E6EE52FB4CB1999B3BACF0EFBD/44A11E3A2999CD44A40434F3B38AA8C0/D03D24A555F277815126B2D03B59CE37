@@ -1,0 +1,33 @@
+﻿using Bajaj.Corporate.Events.Application.Contracts;
+using Bajaj.Corporate.Events.Dal;
+using Bajaj.Corporate.Events.Domain;
+using Microsoft.EntityFrameworkCore;
+
+namespace Bajaj.Corporate.Events.Infrastructure;
+
+public class EmployeeRepository(BajaCorporateDbContext dbContext)
+    : CommonRepository<Employee>(dbContext), IEmployeeRepository
+{
+    public async Task<List<Employee>> GetByOrganizationIdAsync(int organizationId)
+    {
+        return await _bajaCorporateDbContext.Employees
+            .AsNoTracking()
+            .Where(e => e.OrganizationId == organizationId)
+            .ToListAsync();
+    }
+
+    public async Task<List<Employee>> GetByDepartmentIdAsync(int departmentId)
+    {
+        return await _bajaCorporateDbContext.Employees
+            .AsNoTracking()
+            .Where(e => e.DepartmentId == departmentId)
+            .ToListAsync();
+    }
+
+    public async Task<Employee?> GetByUserIdAsync(int userId)
+    {
+        return await _bajaCorporateDbContext.Employees
+            .AsNoTracking()
+            .FirstOrDefaultAsync(e => e.UserId == userId);
+    }
+}

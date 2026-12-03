@@ -1,0 +1,26 @@
+﻿using Bajaj.Corporate.Events.Application.Contracts;
+using Bajaj.Corporate.Events.Dal;
+using Bajaj.Corporate.Events.Domain;
+using Microsoft.EntityFrameworkCore;
+
+namespace Bajaj.Corporate.Events.Infrastructure;
+
+public class EventFeedbackRepository(BajaCorporateDbContext dbContext)
+    : CommonRepository<EventFeedback>(dbContext), IEventFeedbackRepository
+{
+    public async Task<List<EventFeedback>> GetByEventIdAsync(int eventId)
+    {
+        return await _bajaCorporateDbContext.EventFeedbacks
+            .AsNoTracking()
+            .Where(ef => ef.EventId == eventId)
+            .ToListAsync();
+    }
+
+    public async Task<List<EventFeedback>> GetByEmployeeIdAsync(int employeeId)
+    {
+        return await _bajaCorporateDbContext.EventFeedbacks
+            .AsNoTracking()
+            .Where(ef => ef.EmployeeId == employeeId)
+            .ToListAsync();
+    }
+}

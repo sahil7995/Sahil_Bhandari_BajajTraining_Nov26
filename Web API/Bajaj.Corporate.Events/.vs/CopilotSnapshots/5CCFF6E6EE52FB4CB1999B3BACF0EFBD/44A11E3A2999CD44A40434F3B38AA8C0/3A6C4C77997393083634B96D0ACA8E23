@@ -1,0 +1,18 @@
+﻿using Bajaj.Corporate.Events.Application.Contracts;
+using Bajaj.Corporate.Events.Dal;
+using Bajaj.Corporate.Events.Domain;
+using Microsoft.EntityFrameworkCore;
+
+namespace Bajaj.Corporate.Events.Infrastructure;
+
+public class VenueRepository(BajaCorporateDbContext dbContext)
+    : CommonRepository<Venue>(dbContext), IVenueRepository
+{
+    public async Task<List<Venue>> GetByOrganizationIdAsync(int organizationId)
+    {
+        return await _bajaCorporateDbContext.Venues
+            .AsNoTracking()
+            .Where(v => v.OrganizationId == organizationId)
+            .ToListAsync();
+    }
+}

@@ -1,0 +1,49 @@
+﻿using Bajaj.Corporate.Events.Application.Contracts;
+using Bajaj.Corporate.Events.Domain;
+
+namespace Bajaj.Corporate.Events.Application.Services;
+
+public class VenuesService(
+    IVenueRepository _venueRepository,
+    IOrganizationRepository _organizationRepository)
+{
+    public async Task<List<Venue>> GetAllVenuesAsync()
+    {
+        return await _venueRepository.GetAllAsync();
+    }
+
+    public async Task<Venue?> GetVenueDetailsAsync(int id)
+    {
+        return await _venueRepository.GetDetailsAsync(id);
+    }
+
+    public async Task<List<Venue>> GetVenuesByOrganizationAsync(int organizationId)
+    {
+        return await _venueRepository.GetByOrganizationIdAsync(organizationId);
+    }
+
+    public async Task<int> RegisterNewVenueAsync(Venue venue)
+    {
+        var organization = await _organizationRepository.GetDetailsAsync(venue.OrganizationId);
+        if (organization == null)
+        {
+            return 0;
+        }
+        return await _venueRepository.AddAsync(venue);
+    }
+
+    public async Task<int> ModifyVenueAsync(Venue venue)
+    {
+        var organization = await _organizationRepository.GetDetailsAsync(venue.OrganizationId);
+        if (organization == null)
+        {
+            return 0;
+        }
+        return await _venueRepository.UpdateAsync(venue);
+    }
+
+    public async Task<int> RemoveVenueAsync(int id)
+    {
+        return await _venueRepository.DeleteAsync(id);
+    }
+}

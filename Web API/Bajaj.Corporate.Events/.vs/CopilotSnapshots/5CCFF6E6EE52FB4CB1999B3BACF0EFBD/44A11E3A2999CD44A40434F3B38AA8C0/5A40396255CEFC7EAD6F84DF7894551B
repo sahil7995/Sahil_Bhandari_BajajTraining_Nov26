@@ -1,0 +1,44 @@
+﻿using Bajaj.Corporate.Events.Application.Contracts;
+using Bajaj.Corporate.Events.Dal;
+using Microsoft.EntityFrameworkCore;
+
+namespace Bajaj.Corporate.Events.Infrastructure;
+
+public class CommonRepository<T> : ICommonRepository<T> where T : class
+{
+    protected readonly BajaCorporateDbContext _bajaCorporateDbContext;
+    public CommonRepository( BajaCorporateDbContext bajaCorporateDbContext)
+    {
+        _bajaCorporateDbContext = bajaCorporateDbContext;
+    }
+    public async Task<List<T>> GetAllAsync()
+    {
+        return await _bajaCorporateDbContext.Set<T>().ToListAsync();
+    }
+
+    public async Task<T?> GetDetailsAsync(int userId)
+    {
+        return await _bajaCorporateDbContext.Set<T>().FindAsync(userId);
+    }
+    public async Task<int> AddAsync(T entity)
+    {
+        await _bajaCorporateDbContext.Set<T>().AddAsync(entity);
+        return await _bajaCorporateDbContext.SaveChangesAsync();
+    }
+    public async Task<int> UpdateAsync(T entity)
+    {
+        _bajaCorporateDbContext.Entry(entity).State = EntityState.Modified;
+        return await _bajaCorporateDbContext.SaveChangesAsync();
+    }
+    public async Task<int> DeleteAsync(int id)
+    {
+        var entity = await _bajaCorporateDbContext.Set<T>().FindAsync(id);
+        if (entity == null)
+        {
+            return 0;
+        }
+        _bajaCorporateDbContext.Set<T>().Remove(entity);
+        return await _bajaCorporateDbContext.SaveChangesAsync();
+    }
+
+}

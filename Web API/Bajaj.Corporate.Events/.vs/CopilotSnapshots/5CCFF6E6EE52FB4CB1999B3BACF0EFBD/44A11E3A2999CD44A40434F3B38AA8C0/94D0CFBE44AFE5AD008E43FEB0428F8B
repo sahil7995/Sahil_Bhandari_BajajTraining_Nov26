@@ -1,0 +1,49 @@
+﻿using Bajaj.Corporate.Events.Application.Contracts;
+using Bajaj.Corporate.Events.Domain;
+
+namespace Bajaj.Corporate.Events.Application.Services;
+
+public class EventCategoriesService(
+    IEventCategoryRepository _categoryRepository,
+    IOrganizationRepository _organizationRepository)
+{
+    public async Task<List<EventCategory>> GetAllCategoriesAsync()
+    {
+        return await _categoryRepository.GetAllAsync();
+    }
+
+    public async Task<EventCategory?> GetCategoryDetailsAsync(int id)
+    {
+        return await _categoryRepository.GetDetailsAsync(id);
+    }
+
+    public async Task<List<EventCategory>> GetCategoriesByOrganizationAsync(int organizationId)
+    {
+        return await _categoryRepository.GetByOrganizationIdAsync(organizationId);
+    }
+
+    public async Task<int> RegisterNewCategoryAsync(EventCategory category)
+    {
+        var organization = await _organizationRepository.GetDetailsAsync(category.OrganizationId);
+        if (organization == null)
+        {
+            return 0;
+        }
+        return await _categoryRepository.AddAsync(category);
+    }
+
+    public async Task<int> ModifyCategoryAsync(EventCategory category)
+    {
+        var organization = await _organizationRepository.GetDetailsAsync(category.OrganizationId);
+        if (organization == null)
+        {
+            return 0;
+        }
+        return await _categoryRepository.UpdateAsync(category);
+    }
+
+    public async Task<int> RemoveCategoryAsync(int id)
+    {
+        return await _categoryRepository.DeleteAsync(id);
+    }
+}

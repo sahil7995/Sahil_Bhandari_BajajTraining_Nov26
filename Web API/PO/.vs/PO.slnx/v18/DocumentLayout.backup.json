@@ -1,0 +1,276 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F3D8797A-E436-7C66-FE20-584CB995CAC0}|PO.Repositories\\PO.Repositories.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.repositories\\repositoryextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3D8797A-E436-7C66-FE20-584CB995CAC0}|PO.Repositories\\PO.Repositories.csproj|solutionrelative:po.repositories\\repositoryextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7C82F682-38E6-7BC9-5832-017FCE6CDC95}|PO.Application\\PO.Application.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.application\\serviceextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7C82F682-38E6-7BC9-5832-017FCE6CDC95}|PO.Application\\PO.Application.csproj|solutionrelative:po.application\\serviceextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7C82F682-38E6-7BC9-5832-017FCE6CDC95}|PO.Application\\PO.Application.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.application\\services\\customersservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7C82F682-38E6-7BC9-5832-017FCE6CDC95}|PO.Application\\PO.Application.csproj|solutionrelative:po.application\\services\\customersservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3D8797A-E436-7C66-FE20-584CB995CAC0}|PO.Repositories\\PO.Repositories.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.repositories\\commonrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3D8797A-E436-7C66-FE20-584CB995CAC0}|PO.Repositories\\PO.Repositories.csproj|solutionrelative:po.repositories\\commonrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7C82F682-38E6-7BC9-5832-017FCE6CDC95}|PO.Application\\PO.Application.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.application\\contracts\\icommonrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7C82F682-38E6-7BC9-5832-017FCE6CDC95}|PO.Application\\PO.Application.csproj|solutionrelative:po.application\\contracts\\icommonrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AA2183E-1911-B07D-DD34-51EE101F99E6}|PO.Api\\PO.Api.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{8AA2183E-1911-B07D-DD34-51EE101F99E6}|PO.Api\\PO.Api.csproj|solutionrelative:po.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AA2183E-1911-B07D-DD34-51EE101F99E6}|PO.Api\\PO.Api.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AA2183E-1911-B07D-DD34-51EE101F99E6}|PO.Api\\PO.Api.csproj|solutionrelative:po.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{62095E22-3C45-6C7A-BE0F-BE9898E372B7}|PO.Dal\\PO.Dal.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.dal\\webapipodbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{62095E22-3C45-6C7A-BE0F-BE9898E372B7}|PO.Dal\\PO.Dal.csproj|solutionrelative:po.dal\\webapipodbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AA2183E-1911-B07D-DD34-51EE101F99E6}|PO.Api\\PO.Api.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.api\\controller\\customerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AA2183E-1911-B07D-DD34-51EE101F99E6}|PO.Api\\PO.Api.csproj|solutionrelative:po.api\\controller\\customerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AA2183E-1911-B07D-DD34-51EE101F99E6}|PO.Api\\PO.Api.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.api\\controller\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8AA2183E-1911-B07D-DD34-51EE101F99E6}|PO.Api\\PO.Api.csproj|solutionrelative:po.api\\controller\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8AA2183E-1911-B07D-DD34-51EE101F99E6}|PO.Api\\PO.Api.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.api\\po.api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{8AA2183E-1911-B07D-DD34-51EE101F99E6}|PO.Api\\PO.Api.csproj|solutionrelative:po.api\\po.api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{042FAD7A-08B5-8C59-696E-03E1C265FC9E}|PO.Models\\PO.Models.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{042FAD7A-08B5-8C59-696E-03E1C265FC9E}|PO.Models\\PO.Models.csproj|solutionrelative:po.models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{042FAD7A-08B5-8C59-696E-03E1C265FC9E}|PO.Models\\PO.Models.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.models\\person.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{042FAD7A-08B5-8C59-696E-03E1C265FC9E}|PO.Models\\PO.Models.csproj|solutionrelative:po.models\\person.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{62095E22-3C45-6C7A-BE0F-BE9898E372B7}|PO.Dal\\PO.Dal.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.dal\\migrations\\20261126104524_initialmigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{62095E22-3C45-6C7A-BE0F-BE9898E372B7}|PO.Dal\\PO.Dal.csproj|solutionrelative:po.dal\\migrations\\20261126104524_initialmigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{62095E22-3C45-6C7A-BE0F-BE9898E372B7}|PO.Dal\\PO.Dal.csproj|c:\\users\\sahil bhandari\\onedrive\\desktop\\projects\\po1\\po.dal\\migrations\\20261126160312_newentities.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{62095E22-3C45-6C7A-BE0F-BE9898E372B7}|PO.Dal\\PO.Dal.csproj|solutionrelative:po.dal\\migrations\\20261126160312_newentities.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CommonRepository.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Repositories\\CommonRepository.cs",
+              "RelativeDocumentMoniker": "PO.Repositories\\CommonRepository.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Repositories\\CommonRepository.cs",
+              "RelativeToolTip": "PO.Repositories\\CommonRepository.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T09:22:15.698Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Api\\appsettings.json",
+              "RelativeDocumentMoniker": "PO.Api\\appsettings.json",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Api\\appsettings.json",
+              "RelativeToolTip": "PO.Api\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAACPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-26T10:21:30.475Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Api\\Program.cs",
+              "RelativeDocumentMoniker": "PO.Api\\Program.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Api\\Program.cs",
+              "RelativeToolTip": "PO.Api\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:18:51.175Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CustomersService.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Application\\Services\\CustomersService.cs",
+              "RelativeDocumentMoniker": "PO.Application\\Services\\CustomersService.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Application\\Services\\CustomersService.cs",
+              "RelativeToolTip": "PO.Application\\Services\\CustomersService.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAqwBYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:13:06.595Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ServiceExtensions.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Application\\ServiceExtensions.cs",
+              "RelativeDocumentMoniker": "PO.Application\\ServiceExtensions.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Application\\ServiceExtensions.cs",
+              "RelativeToolTip": "PO.Application\\ServiceExtensions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:10:33.094Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RepositoryExtensions.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Repositories\\RepositoryExtensions.cs",
+              "RelativeDocumentMoniker": "PO.Repositories\\RepositoryExtensions.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Repositories\\RepositoryExtensions.cs",
+              "RelativeToolTip": "PO.Repositories\\RepositoryExtensions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:10:18.915Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "WebApiPoDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Dal\\WebApiPoDbContext.cs",
+              "RelativeDocumentMoniker": "PO.Dal\\WebApiPoDbContext.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Dal\\WebApiPoDbContext.cs",
+              "RelativeToolTip": "PO.Dal\\WebApiPoDbContext.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAUwEoAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T09:22:43.747Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CustomersController.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Api\\Controller\\CustomersController.cs",
+              "RelativeDocumentMoniker": "PO.Api\\Controller\\CustomersController.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Api\\Controller\\CustomersController.cs",
+              "RelativeToolTip": "PO.Api\\Controller\\CustomersController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAG8AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:26:45.804Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Person.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Models\\Person.cs",
+              "RelativeDocumentMoniker": "PO.Models\\Person.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Models\\Person.cs",
+              "RelativeToolTip": "PO.Models\\Person.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAABcAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:02:33.964Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ICommonRepository.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Application\\Contracts\\ICommonRepository.cs",
+              "RelativeDocumentMoniker": "PO.Application\\Contracts\\ICommonRepository.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Application\\Contracts\\ICommonRepository.cs",
+              "RelativeToolTip": "PO.Application\\Contracts\\ICommonRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T09:23:02.955Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "20261126160312_NewEntities.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Dal\\Migrations\\20261126160312_NewEntities.cs",
+              "RelativeDocumentMoniker": "PO.Dal\\Migrations\\20261126160312_NewEntities.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Dal\\Migrations\\20261126160312_NewEntities.cs",
+              "RelativeToolTip": "PO.Dal\\Migrations\\20261126160312_NewEntities.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T16:03:12.43Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ProductsController.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Api\\Controller\\ProductsController.cs",
+              "RelativeDocumentMoniker": "PO.Api\\Controller\\ProductsController.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Api\\Controller\\ProductsController.cs",
+              "RelativeToolTip": "PO.Api\\Controller\\ProductsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T04:41:46.585Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "PO.Api.http",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Api\\PO.Api.http",
+              "RelativeDocumentMoniker": "PO.Api\\PO.Api.http",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Api\\PO.Api.http",
+              "RelativeToolTip": "PO.Api\\PO.Api.http",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2026-11-26T10:36:36.857Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Customer.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Models\\Customer.cs",
+              "RelativeDocumentMoniker": "PO.Models\\Customer.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Models\\Customer.cs",
+              "RelativeToolTip": "PO.Models\\Customer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T09:21:31.833Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "20261126104524_InitialMigration.cs",
+              "DocumentMoniker": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Dal\\Migrations\\20261126104524_InitialMigration.cs",
+              "RelativeDocumentMoniker": "PO.Dal\\Migrations\\20261126104524_InitialMigration.cs",
+              "ToolTip": "C:\\Users\\SAHIL BHANDARI\\OneDrive\\Desktop\\Projects\\PO1\\PO.Dal\\Migrations\\20261126104524_InitialMigration.cs",
+              "RelativeToolTip": "PO.Dal\\Migrations\\20261126104524_InitialMigration.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAzwAwAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:45:24.757Z",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

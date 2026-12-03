@@ -1,0 +1,46 @@
+﻿using Bajaj.Corporate.Events.Application.Contracts;
+using Bajaj.Corporate.Events.Domain;
+
+namespace Bajaj.Corporate.Events.Application.Services;
+
+public class UsersService
+{
+    private readonly ICommonRepository<User> _commonRepository;
+
+    public UsersService(ICommonRepository<User> commonRepository)
+    {
+        _commonRepository = commonRepository;
+    }
+
+    public async Task<List<User>> GetAllUserAsync()
+    {
+        return await _commonRepository.GetAllAsync();
+    }
+
+    public async Task<User?> GetUserDetailsAsync(int id)
+    {
+        return await _commonRepository.GetDetailsAsync(id);
+    }
+
+
+
+    public async Task<int> RegisterNewUserAsync(User user)
+    {
+        var hashedPassword = BCrypt.Net.BCrypt.HashPassword(user.Password);
+        user.Password = hashedPassword;
+        return await _commonRepository.AddAsync(user);
+    }
+
+
+
+    public async Task<int> ModifyUserAsync(User user)
+    {
+        return await _commonRepository.UpdateAsync(user);
+    }
+    public async Task<int > RemoveUserAsync(int id)
+    {
+        return await _commonRepository.DeleteAsync(id);
+    }
+
+    
+}

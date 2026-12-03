@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../CRUDOperationsDisconnected/CRUDOperationsDisconnected.csproj" Id="620627fa-17b0-4e44-b3ea-4cbdd80737e8" />
+  <Project Path="../CUDDisconnectedApp/CUDDisconnectedApp.csproj" />
+  <Project Path="DisconnectedApp.csproj" />
+</Solution>

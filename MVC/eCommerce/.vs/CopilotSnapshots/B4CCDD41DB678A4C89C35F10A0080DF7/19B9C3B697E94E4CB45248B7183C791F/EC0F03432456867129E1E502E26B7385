@@ -1,0 +1,61 @@
+﻿using eCommerce.Application.Services;
+using eCommerce.Domain;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
+
+namespace eCommerce.Mvc.UI.Areas.Products.Controllers
+{
+    [Area("Products")]
+    public class HomeController : Controller
+    {
+        private readonly ProductsService _productsService;
+        private readonly IMemoryCache _memoryCache;
+        private const string ProductsCacheKey = "AllProductsCache";
+
+        public HomeController(ProductsService productsService, IMemoryCache memoryCache)
+        {
+            _productsService = productsService;
+            _memoryCache = memoryCache;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var products = await GetCachedProductsAsync();
+            return View(products);
+        }
+
+        public async Task<IActionResult> CatWiseProducts(int id)
+        {
+            var products = (await GetCachedProductsAsync()).Where(p => p.CategoryId == id).ToList();
+            return View("Index", products);
+        }
+
+        public async Task<IActionResult> Details(int id)
+        {
+            // For details, we try to get from cache first
+            var products = await GetCachedProductsAsync();
+            var product = products.FirstOrDefault(p => p.ProductId == id);
+            if (product == null)
+            {
+                product = await _productsService.GetProductDetailsAsync(id);
+            }
+            return View(product);
+        }
+
+        // ---- Helper: get products with caching ----
+        private async Task<List<Product>> GetCachedProductsAsync()
+        {
+            if (!_memoryCache.TryGetValue(ProductsCacheKey, out List<Product>? products) || products == null)
+            {
+                products = await _productsService.GetAllProductsAsync();
+                var options = new MemoryCacheEntryOptions()
+                {
+                    AbsoluteExpiration = DateTime.Now.AddMinutes(5),
+                    SlidingExpiration = TimeSpan.FromMinutes(2)
+                };
+                _memoryCache.Set(ProductsCacheKey, products, options);
+            }
+            return products;
+        }
+    }
+}

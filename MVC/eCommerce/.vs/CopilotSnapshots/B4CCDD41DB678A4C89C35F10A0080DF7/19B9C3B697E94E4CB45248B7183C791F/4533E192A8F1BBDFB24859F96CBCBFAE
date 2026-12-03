@@ -1,0 +1,102 @@
+﻿@model ProductListingViewModel
+
+@if (Model.TotalCount > 0)
+{
+    <p class="text-muted small mb-3" role="status">
+        Showing @((Model.Page - 1) * Model.PageSize + 1)-@(Math.Min(Model.Page * Model.PageSize, Model.TotalCount)) of @Model.TotalCount product(s)
+    </p>
+    <div class="row g-4" id="productsGrid">
+        @foreach (var product in Model.Products)
+        {
+            double discPrice = product.UnitPrice - (product.UnitPrice * product.Discount / 100.0);
+            <div class="col-sm-6 col-md-4 col-lg-3 product-item">
+                <div class="product-card">
+                    <div class="product-card-img-wrap">
+                        @if (!string.IsNullOrEmpty(product.Picture))
+                        {
+                            <img src="~/@Url.Content(product.Picture)" alt="@product.ProductName" />
+                        }
+                        else
+                        {
+                            <span class="emoji-fallback">&#x1F45F;</span>
+                        }
+                        @if (product.Discount > 0)
+                        {
+                            <span class="prod-badge-discount">@product.Discount% OFF</span>
+                        }
+                        <span class="prod-badge-new">NEW</span>
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-card-category">@(product.Category?.CategoryName ?? product.ShoeType)</div>
+                        <div class="product-card-name">@product.ProductName</div>
+                        <div class="product-card-desc">@product.Description</div>
+
+                        <div class="card-rating">
+                            <div class="card-stars">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <span class="card-star @(i <= 4 ? "" : "empty")">&#x2605;</span>
+                                }
+                            </div>
+                            <span class="card-rating-txt">4.0 (1.2k)</span>
+                        </div>
+
+                        <div class="card-price-row">
+                            <span class="card-price-selling">&#x20B9;@discPrice.ToString("N0")</span>
+                            @if (product.Discount > 0)
+                            {
+                                <span class="card-price-mrp">&#x20B9;@product.UnitPrice.ToString("N0")</span>
+                                <span class="card-price-off">@product.Discount% off</span>
+                            }
+                        </div>
+
+                        <div class="card-actions">
+                            <a class="card-btn-detail"
+                               asp-area="Products" asp-controller="Home" asp-action="Details"
+                               asp-route-id="@product.ProductId">
+                                <i class="fa fa-eye me-1"></i> Details
+                            </a>
+                            <a class="card-btn-cart"
+                               asp-area="Carts" asp-controller="Home" asp-action="AddToCart"
+                               asp-route-productId="@product.ProductId">
+                                <i class="fa fa-cart-plus me-1"></i> Add to Cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (Model.TotalPages > 1)
+    {
+        var startPage = Math.Max(1, Model.Page - 2);
+        var endPage = Math.Min(Model.TotalPages, startPage + 4);
+        startPage = Math.Max(1, endPage - 4);
+        <nav class="mt-4" aria-label="Product pages">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+                    <button class="page-link product-page-link" type="button" data-page="@(Model.Page - 1)" aria-label="Previous page">&laquo;</button>
+                </li>
+                @for (var page = startPage; page <= endPage; page++)
+                {
+                    <li class="page-item @(page == Model.Page ? "active" : "")">
+                        <button class="page-link product-page-link" type="button" data-page="@page" aria-current="@(page == Model.Page ? "page" : null)">@page</button>
+                    </li>
+                }
+                <li class="page-item @(Model.Page == Model.TotalPages ? "disabled" : "")">
+                    <button class="page-link product-page-link" type="button" data-page="@(Model.Page + 1)" aria-label="Next page">&raquo;</button>
+                </li>
+            </ul>
+        </nav>
+    }
+}
+else
+{
+    <div class="text-center py-5" style="background:white;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+        <div style="font-size:5rem;">&#x1F6CD;</div>
+        <h3 class="mt-3 text-muted">No Products Found</h3>
+        <p class="text-muted">Try a different search or browse other categories.</p>
+        <a asp-area="Categories" asp-controller="Home" asp-action="Index" class="btn btn-warning rounded-pill px-4">View Categories</a>
+    </div>
+}

@@ -1,0 +1,54 @@
+﻿using Bajaj.Corporate.Events.Application.Contracts;
+using Bajaj.Corporate.Events.Dal;
+using Bajaj.Corporate.Events.Domain;
+using Microsoft.EntityFrameworkCore;
+
+namespace Bajaj.Corporate.Events.Infrastructure;
+
+public class EventRepository(BajaCorporateDbContext dbContext)
+    : CommonRepository<Event>(dbContext), IEventRepository
+{
+    public async Task<List<Event>> GetByOrganizationIdAsync(int organizationId)
+    {
+        return await _bajaCorporateDbContext.Events
+            .AsNoTracking()
+            .Where(e => e.OrganizationId == organizationId)
+            .ToListAsync();
+    }
+
+    public async Task<List<Event>> GetByCategoryIdAsync(int categoryId)
+    {
+        return await _bajaCorporateDbContext.Events
+            .AsNoTracking()
+            .Where(e => e.CategoryId == categoryId)
+            .ToListAsync();
+    }
+
+    public async Task<List<Event>> GetByVenueIdAsync(int venueId)
+    {
+        return await _bajaCorporateDbContext.Events
+            .AsNoTracking()
+            .Where(e => e.VenueId == venueId)
+            .ToListAsync();
+    }
+
+    public async Task<List<Event>> GetByOrganizerIdAsync(int organizerId)
+    {
+        return await _bajaCorporateDbContext.Events
+            .AsNoTracking()
+            .Where(e => e.OrganizerId == organizerId)
+            .ToListAsync();
+    }
+
+    public async Task<bool> HasVenueConflictAsync(int venueId, DateTime startDateTime, DateTime endDateTime, int? excludeEventId = null)
+    {
+        return await _bajaCorporateDbContext.Events
+            .AsNoTracking()
+            .AnyAsync(e =>
+                e.VenueId == venueId &&
+                e.Status != EventStatus.Cancelled &&
+                (!excludeEventId.HasValue || e.Id != excludeEventId.Value) &&
+                e.StartDateTime < endDateTime &&
+                e.EndDateTime > startDateTime);
+    }
+}
